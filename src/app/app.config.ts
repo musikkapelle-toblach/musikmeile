@@ -9,6 +9,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { provideRouter, withInMemoryScrolling } from '@angular/router';
 import { provideServiceWorker } from '@angular/service-worker';
 import { provideTranslateService, TranslateService } from '@ngx-translate/core';
+import { firstValueFrom } from 'rxjs';
 import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
 import { routes } from './app.routes';
 
@@ -30,8 +31,9 @@ export const appConfig: ApplicationConfig = {
       const translate = inject(TranslateService);
       const browserLang = translate.getBrowserLang();
       if (browserLang && LANGUAGES.includes(browserLang)) {
-        translate.use(browserLang);
+        return firstValueFrom(translate.use(browserLang));
       }
+      return undefined;
     }),
     provideServiceWorker('ngsw-worker.js', {
       enabled: !isDevMode(),
