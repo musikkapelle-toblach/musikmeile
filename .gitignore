@@ -47,3 +47,6 @@ Thumbs.db
 
 # Angular cache
 /.angular/cache
+
+# Source material for Claude (brochure, sketches); copy what the site uses into public/
+/files_for_claude/
