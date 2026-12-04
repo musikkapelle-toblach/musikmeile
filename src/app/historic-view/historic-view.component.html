@@ -1,0 +1,28 @@
+@if (title()) {
+  <h3>{{ title() }}</h3>
+}
+
+<section id="cd-timeline" class="cd-container">
+  @for (item of historicEntries(); track $index) {
+    <div class="cd-timeline-block">
+      <div class="cd-timeline-img cd-movie"></div>
+      <div class="cd-timeline-content">
+        <h2 class="title" [innerHTML]="item.title"></h2>
+        @if (item.body) {
+          <p [innerHTML]="item.body"></p>
+        }
+        @if (item.from === item.to) {
+          <span class="cd-date">{{ item.from }}</span>
+        } @else {
+          <span class="cd-date">{{ item.from }} - {{ item.to }}</span>
+        }
+        @if (item.image; as image) {
+          <figure>
+            <img class="img-zoomable" [src]="image.url" alt="">
+            <figcaption>{{ image.caption }}</figcaption>
+          </figure>
+        }
+      </div>
+    </div>
+  }
+</section>

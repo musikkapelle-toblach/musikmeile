@@ -1,0 +1,31 @@
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top shadow">
+  <div class="container-fluid">
+    <a class="navbar-brand" routerLink="" [translate]="'navbar.header_title'">Musikmeile Toblach</a>
+    <button class="navbar-toggler" type="button"
+            aria-controls="navbarSupportedContent"
+            [attr.aria-expanded]="!isNavbarCollapsed()" aria-label="Toggle navigation"
+            (click)="toggleNavbarCollapsed()">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="navbar-collapse" [ngbCollapse]="isNavbarCollapsed()" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto">
+        @for (link of links; track link.fragment) {
+          <li class="nav-item">
+            <a class="nav-link" [routerLink]="link.fragment" routerLinkActive="active"
+               (click)="isNavbarCollapsed.set(true)">{{ link.title | translate }}</a>
+          </li>
+        }
+      </ul>
+
+      <div ngbDropdown class="navbar-nav me-0" placement="bottom-end">
+        <a href="#" class="nav-link" ngbDropdownToggle (click)="$event.preventDefault()" [translate]="'navbar.language'"></a>
+        <div ngbDropdownMenu>
+          @for (lang of languages; track lang) {
+            <button ngbDropdownItem (click)="changeLanguage(lang)">{{ 'navbar.languages.' + lang | translate }}</button>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>

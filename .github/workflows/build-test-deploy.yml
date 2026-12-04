@@ -1,0 +1,49 @@
+name: Build, test and deploy
+
+on:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test -- --watch=false
+      - run: npm run build
+      - name: Prepare Pages artifact
+        if: github.ref == 'refs/heads/master'
+        working-directory: dist/musikmeile/browser
+        run: |
+          # GitHub Pages serves 404.html for unknown paths; the SPA router then handles deep links such as /3.
+          cp index.html 404.html
+          for file in 404.html CNAME; do
+            test -f "$file" || { echo "::error::$file is missing in the build output"; exit 1; }
+          done
+          cmp index.html 404.html
+      - uses: actions/upload-pages-artifact@v5
+        if: github.ref == 'refs/heads/master'
+        with:
+          path: dist/musikmeile/browser
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
