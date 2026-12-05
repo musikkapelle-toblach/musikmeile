@@ -3,7 +3,7 @@
 :host { display: block; }
 .q { position: relative; margin: 2.5rem 0; padding: 1.6rem 1.6rem 1.4rem 4.2rem; background: #fff; border-left: 4px solid $red;
   border-radius: 0 6px 6px 0; box-shadow: 0 1px 3px #0000000f; }
-.mark { position: absolute; left: 1rem; top: .2rem; font-family: Georgia, serif; font-size: 5rem; line-height: 1; color: $red; opacity: .85; }
+.quote-mark { position: absolute; left: 1rem; top: .2rem; font-family: Georgia, serif; font-size: 5rem; line-height: 1; color: $red; opacity: .85; }
 blockquote { margin: 0; font-size: 1.2rem; line-height: 1.6; color: #222; font-style: italic; }
 figcaption { margin-top: 1rem; padding-top: .8rem; border-top: 1px solid #eee5da; font-size: .85rem; line-height: 1.5; color: #777; }
 figcaption::before { content: '— '; color: $red; }

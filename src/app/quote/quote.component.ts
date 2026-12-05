@@ -8,7 +8,7 @@ import { Component } from '@angular/core';
   selector: 'app-quote',
   template: `
     <figure class="q">
-      <span class="mark" aria-hidden="true">“</span>
+      <span class="quote-mark" aria-hidden="true">“</span>
       <blockquote><ng-content select="[text]" /></blockquote>
       <figcaption><ng-content select="[cite]" /></figcaption>
     </figure>
