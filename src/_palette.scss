@@ -1,0 +1,19 @@
+// Colours and lettering of the Zeitreise design.
+$red: #c8102e;
+$yellow: #f9c21c;
+$paper: #fbf9f6;
+$line: #e8e2da;
+$bambusa: 'Bambusa Pro Regular';
+$grotesque: 'acherus-grotesque-light';
+
+// Bambusa lettering: single words only, never wrapped. The size follows the width of the container
+// (which must set `container-type: inline-size`), capped at $max. The tall swashes (k, l, h, t) rise far
+// above the line box, so the top padding keeps the line above clear.
+@mixin bambusa($max) {
+  font-family: $bambusa;
+  color: $red;
+  font-size: min(#{$max}, 8.5cqi);
+  line-height: 1.2;
+  white-space: nowrap;
+  padding-top: .3em;
+}

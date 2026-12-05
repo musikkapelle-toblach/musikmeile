@@ -1,5 +1,4 @@
-<div class="container">
-  <h1 [translate]="'s5_header'">Tracht & Uniform</h1>
+<app-station-page [nr]="5">
 
   <div class="row">
     <div class="col-lg-8">
@@ -20,40 +19,7 @@
       </p>
     </div>
     <div class="col-lg-4">
-      <ngb-carousel [interval]="5000" [pauseOnHover]="true">
-        <ng-template ngbSlide>
-          <div class="picsum-img-wrapper">
-            <img src="assets/images/stage5/IMG_0425.JPG" class="w-100">
-          </div>
-          <div class="carousel-caption">
-            <h4 [translate]="'s5_sh2_img1'">Detail Frauenjoppe Rücken</h4>
-          </div>
-        </ng-template>
-        <ng-template ngbSlide>
-          <div class="picsum-img-wrapper">
-            <img src="assets/images/stage5/IMG_0403.JPG" class="w-100">
-          </div>
-          <div class="carousel-caption">
-            <h4 [translate]="'s5_sh2_img2'">Frauentracht mit blauem Mieder</h4>
-          </div>
-        </ng-template>
-        <ng-template ngbSlide>
-          <div class="picsum-img-wrapper">
-            <img src="assets/images/stage5/IMG_0471.JPG" class="w-100">
-          </div>
-          <div class="carousel-caption">
-            <h4 [translate]="'s5_sh2_img3'">Typisches rotes „Leibl“ seitlich geschlossen</h4>
-          </div>
-        </ng-template>
-        <ng-template ngbSlide>
-          <div class="picsum-img-wrapper">
-            <img src="assets/images/stage5/IMG_0496.JPG" class="w-100">
-          </div>
-          <div class="carousel-caption">
-            <h4 [translate]="'s5_sh2_img4'">Beinkleider Männertracht</h4>
-          </div>
-        </ng-template>
-      </ngb-carousel>
+      <app-gallery [images]="gallery1" ratio="3 / 4" />
     </div>
   </div>
 
@@ -152,6 +118,5 @@
     Kulturvereins (Tourismusverein) durchgeführt werden, zeigt die enge Verbundenheit der Kapelle mit dem touristischen Geschehen im Dorf.
     Die Musikkapelle schreibt um 1965 sogar einen Wanderführer, den sie an die Gäste verkauft.
   </p>
-  <app-image-view src="assets/images/stage5/Ständchen Hotel Ploner.JPG" caption="{{'s5_img2_caption' | translate}}"></app-image-view>
-
-</div>
+  <app-image-view src="assets/images/stage5/Staendchen Hotel Ploner.JPG" caption="{{'s5_img2_caption' | translate}}"></app-image-view>
+</app-station-page>

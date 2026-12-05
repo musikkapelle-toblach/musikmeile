@@ -1,5 +1,4 @@
-<div class="container">
-  <h1 [translate]="'s3_header'">Verein & Dorf</h1>
+<app-station-page [nr]="3">
 
   <p [translate]="'s3_p1'">
     Ein Verein funktioniert dann, wenn jeder weiß, wann was wo von wem zu erledigen ist. Damit ein Verein 200 Jahre lang
@@ -19,7 +18,7 @@
     ihnen auch im Berufs- und Privatleben zugute.
   </p>
 
-  <app-historic-view title="{{'s3_sh4' | translate}}" [historicEntries]="obmaenner"></app-historic-view>
+  <app-timeline [title]="'s3_sh4' | translate" [entries]="obmaenner" />
 
   <h2 [translate]="'s3_sh2'">ausgebildet</h2>
   <div class="row">
@@ -46,79 +45,9 @@
   </p>
 
   <h2 [translate]="'s3_subheader4'">organisatorisch</h2>
-  <table>
-    <thead>
-    <tr>
-      <th style="width: 200px" ><b [translate]="'s3_sh4_table_header_t'">Tätigkeit</b></th>
-      <th><b [translate]="'s3_sh4_table_header_d'">Beschreibung</b></th>
-    </tr>
-    </thead>
-    <tr>
-      <td><p [translate]="'s3_sh4_td1_t'"></p></td>
-      <td><p [translate]="'s3_sh4_td1_d'"></p></td>
-    </tr>
-    <tr>
-      <td><p [translate]="'s3_sh4_td2_t'"></p></td>
-      <td><p [translate]="'s3_sh4_td2_d'"></p></td>
-    </tr>
-    <tr>
-      <td><p [translate]="'s3_sh4_td3_t'"></p></td>
-      <td><p [translate]="'s3_sh4_td3_d'"></p></td>
-    </tr>
-    <tr>
-      <td><p [translate]="'s3_sh4_td4_t'"></p></td>
-      <td><p [translate]="'s3_sh4_td4_d'"></p></td>
-    </tr>
-    <tr>
-      <td><p [translate]="'s3_sh4_td5_t'"></p></td>
-      <td><p [translate]="'s3_sh4_td5_d'"></p></td>
-    </tr>
-    <tr>
-      <td><p [translate]="'s3_sh4_td6_t'"></p></td>
-      <td><p [translate]="'s3_sh4_td6_d'"></p></td>
-    </tr>
-    <tr>
-      <td><p [translate]="'s3_sh4_td7_t'"></p></td>
-      <td><p [translate]="'s3_sh4_td7_d'"></p></td>
-    </tr>
-  </table>
+  <app-function-cards [offices]="committee" leadLabel="offices.lead_committee" />
   <h2 [translate]="'s3_subheader42'">vielseitig</h2>
-  <table>
-    <thead>
-    <tr>
-      <th style="width: 200px" ><b [translate]="'s3_sh4_table_header_t'">Tätigkeit</b></th>
-      <th><b [translate]="'s3_sh4_table_header_d'">Beschreibung</b></th>
-    </tr>
-    </thead>
-    <tr>
-      <td><p [translate]="'s3_sh4_td8_t'"></p></td>
-      <td><p [translate]="'s3_sh4_td8_d'"></p></td>
-    </tr>
-    <tr>
-      <td><p [translate]="'s3_sh4_td9_t'"></p></td>
-      <td><p [translate]="'s3_sh4_td9_d'"></p></td>
-    </tr>
-    <tr>
-      <td><p [translate]="'s3_sh4_td10_t'"></p></td>
-      <td><p [translate]="'s3_sh4_td10_d'"></p></td>
-    </tr>
-    <tr>
-      <td><p [translate]="'s3_sh4_td11_t'"></p></td>
-      <td><p [translate]="'s3_sh4_td11_d'"></p></td>
-    </tr>
-    <tr>
-      <td><p [translate]="'s3_sh4_td12_t'"></p></td>
-      <td><p [translate]="'s3_sh4_td12_d'"></p></td>
-    </tr>
-    <tr>
-      <td><p [translate]="'s3_sh4_td13_t'"></p></td>
-      <td><p [translate]="'s3_sh4_td13_d'"></p></td>
-    </tr>
-    <tr>
-      <td><p [translate]="'s3_sh4_td14_t'"></p></td>
-      <td><p [translate]="'s3_sh4_td14_d'"></p></td>
-    </tr>
-  </table>
+  <app-function-cards [offices]="musicAndMore" leadLabel="offices.lead_music" />
 
 
   <div>
@@ -139,64 +68,7 @@
     des damaligen Bürgermeisters. Tradition ist auch die Teilnahme am jährlichen Eisstockschießen der Vereine.
   </p>
 
-  <ngb-carousel [interval]="5000" [pauseOnHover]="true">
-    <ng-template ngbSlide>
-      <div class="picsum-img-wrapper">
-        <img src="assets/images/stage3/religioes/Kriegerfriedhof.JPG" class="w-100">
-      </div>
-      <div class="carousel-caption">
-        <h4 [translate]="'s3_sh5_img1'">Heldengedenken im Kriegerfriedhof</h4>
-      </div>
-    </ng-template>
-    <ng-template ngbSlide>
-      <div class="picsum-img-wrapper">
-        <img src="assets/images/stage3/religioes/JägermesseDSC_1452.JPG" class="w-100">
-      </div>
-      <div class="carousel-caption">
-        <h4 [translate]="'s3_sh5_img2'">Spiel bei Messfeiern - hier der Jägermesse</h4>
-      </div>
-    </ng-template>
-    <ng-template ngbSlide>
-      <div class="picsum-img-wrapper">
-        <img src="assets/images/stage3/religioes/1982%20-%20Prozession01V.jpg" class="w-100">
-      </div>
-      <div class="carousel-caption">
-        <h4 [translate]="'s3_sh5_img3'">Feierliche (lange) Prozession (1982)</h4>
-      </div>
-    </ng-template>
-    <ng-template ngbSlide>
-      <div class="picsum-img-wrapper">
-        <img src="assets/images/stage3/religioes/Bergmesse%20o.ä.%20vlt.%20Plätz.JPG" class="w-100">
-      </div>
-      <div class="carousel-caption">
-        <h4 [translate]="'s3_sh5_img4'">Umrahmung von Bergmessen</h4>
-      </div>
-    </ng-template>
-    <ng-template ngbSlide>
-      <div class="picsum-img-wrapper">
-        <img src="assets/images/stage3/religioes/Erstkommunion%20194041v.jpg" class="w-100">
-      </div>
-      <div class="carousel-caption">
-        <h4 [translate]="'s3_sh5_img5'">Begleitung der Erstkommmunikanten (1940)</h4>
-      </div>
-    </ng-template>
-    <ng-template ngbSlide>
-      <div class="picsum-img-wrapper">
-        <img src="assets/images/stage3/religioes/Floriani%20besser.JPG" class="w-100">
-      </div>
-      <div class="carousel-caption">
-        <h4 [translate]="'s3_sh5_img6'">Umrahmung der Florianifeier</h4>
-      </div>
-    </ng-template>
-    <ng-template ngbSlide>
-      <div class="picsum-img-wrapper">
-        <img src="assets/images/stage3/religioes/Trauermusik%20196610.jpg" class="w-100">
-      </div>
-      <div class="carousel-caption">
-        <h4 [translate]="'s3_sh5_img7'">Trauermusik (1966)</h4>
-      </div>
-    </ng-template>
-  </ngb-carousel>
+  <app-gallery [images]="gallery1" />
 
 </div>
 
@@ -210,41 +82,7 @@
   </p>
 
 
-  <ngb-carousel [interval]="5000" [pauseOnHover]="true">
-    <ng-template ngbSlide>
-      <div class="picsum-img-wrapper">
-        <img src="assets/images/stage3/Rodelrennen%201980er%20Jahre.JPG" class="w-100">
-      </div>
-      <div class="carousel-caption">
-        <h4 [translate]="'s3_sh6_img1'">Rodelrennen (1980er Jahre)</h4>
-      </div>
-    </ng-template>
-    <!--<ng-template ngbSlide>
-      <div class="picsum-img-wrapper">
-        <img src="assets/images/stage3/Gesellig%202010.JPG" class="w-100">
-      </div>
-      <div class="carousel-caption">
-        <h4>Vereinsinternes Fussballturnier (2010)</h4>
-      </div>
-    </ng-template>-->
-    <ng-template ngbSlide>
-      <div class="picsum-img-wrapper">
-        <img src="assets/images/stage3/20190404_230654.jpg" class="w-100">
-      </div>
-      <div class="carousel-caption">
-        <h4 [translate]="'s3_sh6_img3'">Eisstockturnier mit der Musikkapelle St. Georgen (2019)</h4>
-      </div>
-    </ng-template>
-    <ng-template ngbSlide>
-      <div class="picsum-img-wrapper">
-        <img src="assets/images/stage3/Wattturnier%202014.JPG" class="w-100">
-      </div>
-      <div class="carousel-caption w-100">
-        <h4 [translate]="'s3_sh6_img4'">Wattturnier Cäciliafeier (2014)</h4>
-      </div>
-    </ng-template>
-  </ngb-carousel>
+  <app-gallery [images]="gallery2" />
 
   </div>
-
-</div>
+</app-station-page>

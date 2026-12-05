@@ -1,0 +1,67 @@
+@if (title()) {
+  <h2 class="title">{{ title() }}</h2>
+}
+
+@if (isChronicle()) {
+  <div class="eras" role="tablist" [attr.aria-label]="'timeline.eras' | translate">
+    @for (e of eras(); track e.name) {
+      <button type="button" role="tab" [attr.aria-selected]="$index === eraIdx()" (click)="selectEra($index)">
+        <span class="dot" aria-hidden="true"></span>
+        <strong>{{ e.name | translate }}</strong>&ngsp;
+        <small>{{ e.range }}</small>
+      </button>
+    }
+  </div>
+
+  <div role="tabpanel">
+    <ol class="events">
+      @for (e of era().entries; track e.title + e.text) {
+        <li [class.open]="openIdx() === $index">
+          <button type="button" class="row" [attr.aria-expanded]="openIdx() === $index" (click)="toggle($index)">
+            <span class="year">{{ e.title }}</span>
+            <span class="text">{{ e.text! | translate }}</span>
+            @if (e.image && openIdx() !== $index) {
+              <img class="thumb" [src]="e.image" alt="" loading="lazy">
+            }
+            <span class="chev" aria-hidden="true">›</span>
+          </button>
+          @if (e.image && openIdx() === $index) {
+            <img class="photo" [src]="e.image" [alt]="e.title">
+          }
+        </li>
+      }
+    </ol>
+
+    @if (nextEra(); as n) {
+      <button type="button" class="next" (click)="selectEra(eraIdx() + 1)">
+        {{ 'timeline.next' | translate: { era: (n.name | translate) } }}
+      </button>
+    }
+  </div>
+} @else {
+  <div class="tenures">
+    <div class="axis" aria-hidden="true">
+      @for (tick of ticks(); track tick) {
+        <span [style.left.%]="pos(tick)">{{ tick }}</span>
+      }
+    </div>
+    <ol [attr.aria-label]="title()">
+      @for (p of people(); track p.name) {
+        <li class="person" [class.longest]="p === longest()">
+          <div class="name">
+            <strong>{{ p.name }}</strong>&ngsp;
+            <small>{{ terms(p) }}</small>
+          </div>
+          <div class="track" aria-hidden="true">
+            @for (t of p.terms; track t.from) {
+              <span class="bar" [class.open]="t.open" [style.left.%]="pos(t.from)" [style.width.%]="pos(t.to + 1) - pos(t.from)"></span>
+            }
+          </div>
+        </li>
+      }
+    </ol>
+    @if (longest(); as l) {
+      <p class="note">{{ 'timeline.longest' | translate: { name: l.name, years: l.years } }}</p>
+    }
+  </div>
+}

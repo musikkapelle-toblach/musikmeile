@@ -1,5 +1,4 @@
-<div class="container">
-  <h1 [translate]="'s2_header'">geschichtlich</h1>
+<app-station-page [nr]="2">
 
   <p [translate]="'s2_sh1_p1'">
     Mit dem Jahr 1821 beginnt die Geschichte der Musikkapelle Toblach. Ihren Ursprung hat sie in der Kirchenmusik.
@@ -17,7 +16,7 @@
   </p>
 
   <h2 [translate]="'s2_subheader1'">chronologisch</h2>
-  <app-historic-view [historicEntries]="historicEntries"></app-historic-view>
+  <app-timeline [entries]="chronicle" />
 
   <h2 [translate]="'s2_subheader2'">aufgeschrieben</h2>
   <p [translate]="'s2_sh2_p1'">
@@ -30,5 +29,4 @@
     Bereichen der Tätigkeit einer Musikkapelle. Besonders hervorstechend ist das Projekt „Bläserklasse - jedem Kind
     ein Instrument” in Zusammenarbeit mit der Grundschule Toblach, welches im selben Jahr startet.
   </p>
-
-</div>
+</app-station-page>

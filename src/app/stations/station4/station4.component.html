@@ -1,5 +1,4 @@
-<div class="container">
-  <h1 [translate]="'s4_header'">Klang & Konzerte</h1>
+<app-station-page [nr]="4">
 
   <p [translate]="'s4_sh1_p1'">
     Die Entwicklung der Musikkapelle Toblach von der 10-köpfigen Musikbande des Gründers Sebastian Baur bis zur
@@ -123,8 +122,5 @@
     über den Blasmusikpreis des Landes Südtirol freuen, der für besondere Leistungen vergeben wird.
   </p>
 
-  <app-historic-view title="{{'s4_sh6' | translate}}" [historicEntries]="conductors"></app-historic-view>
-
-
-
-</div>
+  <app-timeline [title]="'s4_sh6' | translate" [entries]="conductors" />
+</app-station-page>

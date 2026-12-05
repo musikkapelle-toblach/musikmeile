@@ -1,0 +1,59 @@
+@use '../../palette' as *;
+
+:host { display: block; margin: 2.5rem 0; }
+.title { font-family: $bambusa; color: $red; font-size: 2.4rem; padding: 0 0 .6rem; line-height: 1.2; }
+button { all: unset; cursor: pointer; box-sizing: border-box; }
+button:focus-visible { outline: 2px solid $red; outline-offset: 2px; }
+
+// Era tabs as a small year rail.
+.eras { display: flex; overflow-x: auto; border-bottom: 2px solid #e6e0d8; margin-bottom: .5rem; scrollbar-width: none; }
+.eras button { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 20px 16px 10px; color: #777; white-space: nowrap; }
+.eras strong { font-weight: 400; font-size: 1rem; }
+.eras small { font-size: .75rem; color: #999; font-variant-numeric: tabular-nums; }
+.eras .dot { position: absolute; left: 50%; top: 4px; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: #d8d0c6; }
+.eras [aria-selected='true'] { color: $red; }
+.eras [aria-selected='true'] strong { font-weight: 700; }
+.eras [aria-selected='true'] small { color: $red; }
+.eras [aria-selected='true'] .dot { background: $red; box-shadow: 0 0 0 4px #{$red}22; }
+.eras [aria-selected='true']::after { content: ''; position: absolute; left: 10px; right: 10px; bottom: -2px; height: 3px; background: $red; }
+
+// Events: one line each, tap to expand.
+.events { list-style: none; padding: 0; margin: 0; }
+.events li { border-bottom: 1px solid #ece6de; }
+.row { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr) auto auto; align-items: start; gap: 14px; width: 100%; padding: 12px 4px; }
+.year { font-weight: 700; color: $red; font-variant-numeric: tabular-nums; font-size: 1.05rem; }
+.text { color: #444; font-size: 1rem; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 1; line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.row:hover .text { color: #000; }
+.thumb { width: 44px; height: 44px; object-fit: cover; border-radius: 4px; }
+.chev { color: #aaa; font-size: 1.4rem; line-height: 1; transition: transform .2s; }
+li.open { background: #fff8e1; }
+li.open .text { -webkit-line-clamp: unset; line-clamp: unset; color: #222; }
+li.open .chev { transform: rotate(90deg); color: $red; }
+.photo { display: block; max-width: min(100% - 8px, 480px); margin: 0 4px 16px calc(6.5rem + 18px); border-radius: 4px; }
+@media (max-width: 575px) {
+  .row { grid-template-columns: minmax(0, 1fr) auto auto; gap: 4px 10px; }
+  .year { grid-column: 1 / -1; }
+  .photo { margin-left: 4px; }
+}
+.next { margin-top: 14px; color: $red; font-weight: 700; }
+
+// Terms of office: one row per person, bars on a shared year axis.
+.tenures { --name: 13rem; }
+.tenures ol { list-style: none; margin: 0; padding: 0; }
+.axis { position: relative; height: 20px; margin-left: var(--name); border-bottom: 1px solid #ddd; font-size: .75rem; color: #999; }
+.axis span { position: absolute; transform: translateX(-50%); font-variant-numeric: tabular-nums; }
+.person { display: grid; grid-template-columns: var(--name) minmax(0, 1fr); align-items: center; min-height: 38px; border-bottom: 1px solid #f0ebe4; }
+.name { display: flex; flex-direction: column; line-height: 1.2; padding-right: 12px; }
+.name strong { font-weight: 700; color: #222; font-size: .98rem; }
+.name small { color: #888; font-size: .8rem; font-variant-numeric: tabular-nums; }
+.track { position: relative; height: 14px; background: repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), #eee calc(25% - 1px) 25%); }
+.bar { position: absolute; top: 0; bottom: 0; min-width: 4px; background: $red; border-radius: 3px; }
+.bar.open { background: linear-gradient(90deg, $red 70%, #{$red}00); }
+.person.longest .bar { background: $yellow; }
+.person.longest .bar.open { background: linear-gradient(90deg, $yellow 70%, #{$yellow}00); }
+.note { margin-top: 12px; font-size: .95rem; color: #555; text-align: left; }
+@media (max-width: 575px) {
+  .tenures { --name: 0px; }
+  .person { grid-template-columns: minmax(0, 1fr); padding: 6px 0; gap: 4px; }
+  .name { flex-direction: row; justify-content: space-between; align-items: baseline; }
+}

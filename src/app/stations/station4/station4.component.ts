@@ -1,17 +1,18 @@
 import { Component } from '@angular/core';
+import { StationPageComponent } from '../../station-page/station-page.component';
 import { TranslateDirective, TranslatePipe } from '@ngx-translate/core';
 import { ImageViewComponent } from '../../image-view/image-view.component';
-import { HistoricViewComponent, IHistoryEntry } from '../../historic-view/historic-view.component';
+import { TimelineComponent, TimelineEntry } from '../../timeline/timeline.component';
 
 @Component({
   selector: 'app-station4',
-  imports: [TranslateDirective, TranslatePipe, ImageViewComponent, HistoricViewComponent],
+  imports: [StationPageComponent, TranslateDirective, TranslatePipe, ImageViewComponent, TimelineComponent],
   templateUrl: './station4.component.html',
   styleUrl: './station4.component.scss'
 })
 export class Station4Component {
 
-  conductors: IHistoryEntry[] = [
+  conductors: TimelineEntry[] = [
     {title: 'Sebastian Baur',    from: 1830, to: 1837  },
     {title: 'Johann Taschler',    from: 1837, to: 1867  },
     {title: 'Sebastian Baur jun.',    from: 1868, to: 1870  },

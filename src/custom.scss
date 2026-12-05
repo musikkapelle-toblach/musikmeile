@@ -1,7 +1,9 @@
 @import "bootstrap/scss/functions";
 
-$secondary: rgb(250, 190, 22);
-$primary: rgb(214, 0, 0);
+// Zeitreise palette, see _palette.scss.
+$primary: #c8102e;
+$secondary: #f9c21c;
+$body-bg: #fbf9f6;
 
 @import "bootstrap/scss/variables";
 @import "bootstrap/scss/variables-dark";

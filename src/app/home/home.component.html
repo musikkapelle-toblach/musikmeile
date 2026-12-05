@@ -1,46 +1,65 @@
-<div class="container">
-  @if (translate.currentLang() === 'de') {
-    <h1>
-      <span [translate]="'home_header_de1'" class="home-header">Auf der Musikmeile unter</span>
-      <span [translate]="'home_header_de2'" class="home-header-de-bambusa">weg</span>
-      <span [translate]="'home_header_de3'" class="home-header">s</span>
-    </h1>
-  }
-  @if (translate.currentLang() === 'it') {
-    <h1>
-      <span [translate]="'home_header_it1'" class="home-header-it-bambusa">Strada</span>
-      <br class="d-md-none"><span class="d-sx-none">&nbsp;</span>
-      <span [translate]="'home_header_it2'" class="home-header-it-bambusa">facendo</span><br>
-      <span [translate]="'home_header_it3'" class="home-header">sul Miglio della musica</span>
-    </h1>
-  }
-  <p [translate]="'home_p1'">200 Jahre Musikkapelle, 200 Jahre gemeinsam unterwegs - als Kapelle, für die Dorfgemeinschaft, im Dorf und außerhalb.
-    Diesem besonderen Jubiläum ist die Toblacher Musikmeile gewidmet.
-    So wie die Kapelle bei verschiedenen Anlässen durch das Dorf marschiert, an verschiedenen Plätzen halt macht und spielt, so sind auch
-    Sie eingeladen, eben dies zu tun. Sie müssen natürlich nicht marschieren, sondern können
-    auf den musikalischen Spuren wandeln und der wechselvollen (Musik-)Geschichte durch das Dorf folgen.</p>
-  <p [translate]="'home_p2'">Im Mittelpunkt steht die Musikkapelle Toblach, ihre geschichtliche,
-    aber vor allem ihre musikalische Entwicklung als Verein und Blasorchester.
-    Und daneben - oder besser gesagt damit verwoben - das Dorf, mit dem die Kapelle untrennbar verbunden ist.
-    Ausgehend vom Pavillon und dem Probelokal begegnet man dem Haus des Gründers und weiteren Orten,
-    die für die jährliche Tätigkeit der Musikkapelle stehen, wie der Kirche und dem Rathaus.
-    Bevor die Meile am Kulturzentrum endet, wird auch die Beziehung zwischen Tourismus und Musik(kapelle) angesprochen.</p>
-  <p [translate]="'home_p3'">Jede Stele (Tafel) stellt einen Teil des Logos der Musikkapelle dar.
-    Hinter den QR-Codes gibt es Zusatzinformationen oder Bild- und Tonmaterial, welches Einblicke ins Vereinsleben ermöglicht.</p>
-  <p [translate]="'home_p4'">Hauptquellen für vorliegende Broschüre sind die Chronikbücher,
-    Aufzeichnungen aus dem Archiv der Musikkapelle und die beiden bestehenden Festschriften.</p>
-  <p [translate]="'home_p5'">Machen Sie sich auf den Weg durch 200 Jahre Musik- und Dorfgeschichte.
-    Vielleicht treffen Sie ja auf den einen oder die andere Musikant*in - oder besser noch - die gesamte Musikkapelle.
-    Viel Glück und einen schönen Spaziergang!</p>
-  <p [translate]="'home_p6'">Ihre Musikkapelle Toblach</p>
-  <div class="google-maps-home">
-    <h2 [translate]="'home_subheader2'">positionen</h2>
-    <google-map [width]="null" [height]="null" [options]="mapOptions">
-      @for (marker of markers; track marker.label) {
-        <map-marker [position]="marker.position" [label]="marker.label"></map-marker>
+<section class="mast">
+  <h1>
+    <img class="mast-logo" src="assets/images/logo200.png" [alt]="'ui.logo_alt' | translate">
+    <span class="claim">{{ 'home.claim1' | translate }}<br>{{ 'home.claim2' | translate }}</span>
+  </h1>
+</section>
+
+<section class="chronicle" [attr.aria-label]="'home.chronicle' | translate">
+  <div class="chron-inner">
+    <p class="mini dark">{{ 'home.chronicle_hint' | translate }}</p>
+    <p class="year" aria-live="polite">{{ entry().year }}</p>
+    <p class="year-text">{{ 'chronicle.' + entry().year | translate }}</p>
+    <a class="year-link" [routerLink]="'/' + entry().station.nr">
+      {{ 'home.chronicle_more' | translate: { nr: entry().station.paddedNr, keyword: (entry().station.keys.keyword | translate) } }}
+    </a>
+    <input type="range" min="0" [max]="years.length - 1" [value]="yearIdx()" [attr.aria-valuetext]="entry().year"
+           [attr.aria-label]="'home.choose_year' | translate" (input)="selectYear(+$any($event.target).value)">
+    <div class="ticks">
+      @for (y of years; track y.year) {
+        <button type="button" [attr.aria-pressed]="$index === yearIdx()" (click)="selectYear($index)">{{ y.year }}</button>
       }
-    </google-map>
+    </div>
   </div>
+</section>
 
+<section class="stations" [attr.aria-label]="'home.chapters' | translate">
+  @for (s of stations; track s.nr) {
+    <a class="station" [class.rev]="s.nr % 2 === 0" [routerLink]="'/' + s.nr">
+      <div class="station-img" [style.background-image]="'url(' + s.image + ')'"></div>
+      <div class="station-text">
+        <div class="num">{{ s.paddedNr }}</div>
+        <div class="bambusa">{{ s.keys.keyword | translate }}</div>
+        <h2>{{ s.keys.title | translate }}</h2>
+        <p>{{ s.keys.facts[0] | translate }}</p>
+        <span class="read">{{ 'home.read' | translate }}</span>
+      </div>
+    </a>
+  }
+</section>
 
-</div>
+<section class="onsite">
+  <figure class="map" [attr.aria-label]="'home.map' | translate">
+    <img src="assets/images/map_musikmeile.jpg" [alt]="'home.map_alt' | translate">
+    @for (s of stations; track s.nr) {
+      <a class="hot" [style.left.%]="s.map.x" [style.top.%]="s.map.y" [routerLink]="'/' + s.nr"
+         [attr.aria-label]="'ui.station_label' | translate: { nr: s.nr, keyword: (s.keys.keyword | translate) }"></a>
+    }
+  </figure>
+  <div class="positions">
+    <p class="mini">{{ 'home.onsite' | translate }}</p>
+    <h2 class="pos-title">{{ 'home.positions' | translate }}<br><span>{{ 'home.positions_sub' | translate }}</span></h2>
+    <ol>
+      @for (s of stations; track s.nr) {
+        <li>
+          <a [routerLink]="'/' + s.nr">
+            <app-stele [nr]="s.nr" [size]="16" />
+            <span class="n">{{ s.paddedNr }}</span>
+            <span class="t"><strong>{{ s.keys.place | translate }}</strong><em>{{ s.keys.keyword | translate }}</em></span>
+          </a>
+        </li>
+      }
+    </ol>
+    <a class="route" [href]="routeUrl" target="_blank" rel="noopener">{{ 'home.route' | translate }}</a>
+  </div>
+</section>

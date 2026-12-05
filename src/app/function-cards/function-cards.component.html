@@ -1,0 +1,20 @@
+@let l = lead();
+<div class="lead">
+  <span class="icon" [innerHTML]="svg(l.icon)"></span>
+  <div>
+    <p class="label">{{ leadLabel() | translate }}</p>
+    <h3>{{ l.key + '_t' | translate }}</h3>
+    <p>{{ l.key + '_d' | translate }}</p>
+  </div>
+</div>
+<ul class="grid">
+  @for (o of team(); track o.key) {
+    <li>
+      <span class="icon" [innerHTML]="svg(o.icon)"></span>
+      <div>
+        <h3>{{ o.key + '_t' | translate }}</h3>
+        <p>{{ o.key + '_d' | translate }}</p>
+      </div>
+    </li>
+  }
+</ul>

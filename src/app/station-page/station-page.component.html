@@ -1,0 +1,60 @@
+<section class="opener" [style.background-image]="'linear-gradient(#0000 40%, #000c), url(' + station().image + ')'">
+  <div class="opener-text">
+    <p class="kicker">{{ 'ui.chapter_of' | translate: { nr: paddedNr() } }} · {{ keys().place | translate }}</p>
+    <p class="bambusa">{{ keys().keyword | translate }}</p>
+    <h1>{{ keys().title | translate }}</h1>
+  </div>
+</section>
+
+<div class="layout">
+  <aside class="aside">
+    <div class="stele-fill" aria-hidden="true">
+      <app-stele [nr]="nr()" [size]="70" [filled]="false" stroke="#ddd" />
+      <div class="fill" [style.clip-path]="'inset(' + (100 - progress() * 100) + '% 0 0 0)'">
+        <app-stele [nr]="nr()" [size]="70" />
+      </div>
+    </div>
+    @if (sections().length) {
+      <nav class="sections" [attr.aria-label]="'ui.in_this_chapter' | translate">
+        <p class="mini">{{ 'ui.in_this_chapter' | translate }}</p>
+        @for (s of sections(); track $index) {
+          <button type="button" (click)="jump($index)">{{ s }}</button>
+        }
+      </nav>
+    }
+  </aside>
+
+  <article class="article">
+    <ul class="standfirst" [attr.aria-label]="'ui.at_a_glance' | translate">
+      @for (fact of keys().facts; track fact) {
+        <li>{{ fact | translate }}</li>
+      }
+    </ul>
+
+    <div class="quiz" [class.flipped]="flipped()" role="button" tabindex="0" [attr.aria-pressed]="flipped()"
+         (click)="flip()" (keydown.enter)="flip()" (keydown.space)="$event.preventDefault(); flip()">
+      <div class="face front" [attr.aria-hidden]="flipped()">
+        <p class="mini">{{ 'ui.guess' | translate }}</p>
+        <p class="question">{{ keys().question | translate }}</p>
+        <p class="hint">{{ 'ui.flip' | translate }}</p>
+      </div>
+      <div class="face back" [attr.aria-hidden]="!flipped()" aria-live="polite">
+        @if (revealed()) {
+          <p class="mini">{{ keys().answer | translate }}</p>
+          <p class="reveal">{{ keys().reveal | translate }}</p>
+        }
+      </div>
+    </div>
+
+    <div class="full" #content><ng-content /></div>
+
+    @if (next(); as n) {
+      <a class="next" [routerLink]="'/' + n.nr"
+         [style.background-image]="'linear-gradient(90deg, #000d, #0003), url(' + n.image + ')'">
+        <small>{{ 'ui.next_chapter' | translate: { nr: nextPaddedNr() } }}</small>
+        <span class="bambusa">{{ nextKeys().keyword | translate }}</span>
+        <strong>{{ nextKeys().title | translate }} →</strong>
+      </a>
+    }
+  </article>
+</div>
