@@ -32,6 +32,6 @@ describe('Stele URLs', () => {
 
   it('/imprint shows the imprint', async () => {
     const page = await visit('/imprint', 'de');
-    expect(page.el.querySelector('main h3')?.textContent?.trim()).toBe('Impressum');
+    expect(page.el.querySelector('main h3')?.textContent?.trim()).toBe('Impressum & Datenschutz');
   });
 });
