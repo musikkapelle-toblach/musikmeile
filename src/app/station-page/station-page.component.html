@@ -1,7 +1,12 @@
-<section class="opener" [style.background-image]="'linear-gradient(#0000 40%, #000c), url(' + station().image + ')'"
-  [style.background-position]="station().imagePosition">
+<section
+  class="opener"
+  [style.background-image]="'linear-gradient(#0000 40%, #000c), url(' + station().image + ')'"
+  [style.background-position]="station().imagePosition"
+>
   <div class="opener-text">
-    <p class="kicker">{{ 'ui.chapter_of' | translate: { nr: paddedNr() } }} · {{ keys().place | translate }}</p>
+    <p class="kicker">
+      {{ 'ui.chapter_of' | translate: { nr: paddedNr() } }} · {{ keys().place | translate }}
+    </p>
     <p class="bambusa">{{ keys().keyword | translate }}</p>
     <h1>{{ keys().title | translate }}</h1>
   </div>
@@ -32,8 +37,16 @@
       }
     </ul>
 
-    <div class="quiz" [class.flipped]="flipped()" role="button" tabindex="0" [attr.aria-pressed]="flipped()"
-         (click)="flip()" (keydown.enter)="flip()" (keydown.space)="$event.preventDefault(); flip()">
+    <div
+      class="quiz"
+      [class.flipped]="flipped()"
+      role="button"
+      tabindex="0"
+      [attr.aria-pressed]="flipped()"
+      (click)="flip()"
+      (keydown.enter)="flip()"
+      (keydown.space)="$event.preventDefault(); flip()"
+    >
       <div class="face front" [attr.aria-hidden]="flipped()">
         <p class="mini">{{ 'ui.guess' | translate }}</p>
         <p class="question">{{ keys().question | translate }}</p>
@@ -50,8 +63,11 @@
     <div class="full" #content><ng-content /></div>
 
     @if (next(); as n) {
-      <a class="next" [routerLink]="'/' + n.nr"
-         [style.background-image]="'linear-gradient(90deg, #000d, #0003), url(' + n.image + ')'">
+      <a
+        class="next"
+        [routerLink]="'/' + n.nr"
+        [style.background-image]="'linear-gradient(90deg, #000d, #0003), url(' + n.image + ')'"
+      >
         <small>{{ 'ui.next_chapter' | translate: { nr: nextPaddedNr() } }}</small>
         <span class="bambusa">{{ nextKeys().keyword | translate }}</span>
         <strong>{{ nextKeys().title | translate }} →</strong>

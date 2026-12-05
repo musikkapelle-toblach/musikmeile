@@ -1,7 +1,7 @@
 <section class="mast">
   <h1>
-    <img class="mast-logo" src="assets/images/logo200.png" [alt]="'ui.logo_alt' | translate">
-    <span class="claim">{{ 'home.claim1' | translate }}<br>{{ 'home.claim2' | translate }}</span>
+    <img class="mast-logo" src="assets/images/logo200.png" [alt]="'ui.logo_alt' | translate" />
+    <span class="claim">{{ 'home.claim1' | translate }}<br />{{ 'home.claim2' | translate }}</span>
   </h1>
 </section>
 
@@ -11,13 +11,30 @@
     <p class="year" aria-live="polite">{{ entry().year }}</p>
     <p class="year-text">{{ 'chronicle.' + entry().year | translate }}</p>
     <a class="year-link" [routerLink]="'/' + entry().station.nr">
-      {{ 'home.chronicle_more' | translate: { nr: entry().station.paddedNr, keyword: (entry().station.keys.keyword | translate) } }}
+      {{
+        'home.chronicle_more'
+          | translate
+            : { nr: entry().station.paddedNr, keyword: (entry().station.keys.keyword | translate) }
+      }}
     </a>
-    <input type="range" min="0" [max]="years.length - 1" [value]="yearIdx()" [attr.aria-valuetext]="entry().year"
-           [attr.aria-label]="'home.choose_year' | translate" (input)="selectYear(+$any($event.target).value)">
+    <input
+      type="range"
+      min="0"
+      [max]="years.length - 1"
+      [value]="yearIdx()"
+      [attr.aria-valuetext]="entry().year"
+      [attr.aria-label]="'home.choose_year' | translate"
+      (input)="selectYear(+$any($event.target).value)"
+    />
     <div class="ticks">
       @for (y of years; track y.year) {
-        <button type="button" [attr.aria-pressed]="$index === yearIdx()" (click)="selectYear($index)">{{ y.year }}</button>
+        <button
+          type="button"
+          [attr.aria-pressed]="$index === yearIdx()"
+          (click)="selectYear($index)"
+        >
+          {{ y.year }}
+        </button>
       }
     </div>
   </div>
@@ -26,7 +43,11 @@
 <section class="stations" [attr.aria-label]="'home.chapters' | translate">
   @for (s of stations; track s.nr) {
     <a class="station" [class.rev]="s.nr % 2 === 0" [routerLink]="'/' + s.nr">
-      <div class="station-img" [style.background-image]="'url(' + s.image + ')'" [style.background-position]="s.imagePosition"></div>
+      <div
+        class="station-img"
+        [style.background-image]="'url(' + s.image + ')'"
+        [style.background-position]="s.imagePosition"
+      ></div>
       <div class="station-text">
         <div class="num">{{ s.paddedNr }}</div>
         <div class="bambusa">{{ s.keys.keyword | translate }}</div>
@@ -40,26 +61,40 @@
 
 <section class="onsite">
   <figure class="map" [attr.aria-label]="'home.map' | translate">
-    <img src="assets/images/map_musikmeile.jpg" [alt]="'home.map_alt' | translate">
+    <img src="assets/images/map_musikmeile.jpg" [alt]="'home.map_alt' | translate" />
     @for (s of stations; track s.nr) {
-      <a class="hot" [style.left.%]="s.map.x" [style.top.%]="s.map.y" [routerLink]="'/' + s.nr"
-         [attr.aria-label]="'ui.station_label' | translate: { nr: s.nr, keyword: (s.keys.keyword | translate) }"></a>
+      <a
+        class="hot"
+        [style.left.%]="s.map.x"
+        [style.top.%]="s.map.y"
+        [routerLink]="'/' + s.nr"
+        [attr.aria-label]="
+          'ui.station_label' | translate: { nr: s.nr, keyword: (s.keys.keyword | translate) }
+        "
+      ></a>
     }
   </figure>
   <div class="positions">
     <p class="mini">{{ 'home.onsite' | translate }}</p>
-    <h2 class="pos-title">{{ 'home.positions' | translate }}<br><span>{{ 'home.positions_sub' | translate }}</span></h2>
+    <h2 class="pos-title">
+      {{ 'home.positions' | translate }}<br /><span>{{ 'home.positions_sub' | translate }}</span>
+    </h2>
     <ol>
       @for (s of stations; track s.nr) {
         <li>
           <a [routerLink]="'/' + s.nr">
             <app-stele [nr]="s.nr" [size]="16" />
             <span class="n">{{ s.paddedNr }}</span>
-            <span class="t"><strong>{{ s.keys.place | translate }}</strong><em>{{ s.keys.keyword | translate }}</em></span>
+            <span class="t"
+              ><strong>{{ s.keys.place | translate }}</strong
+              ><em>{{ s.keys.keyword | translate }}</em></span
+            >
           </a>
         </li>
       }
     </ol>
-    <a class="route" [href]="routeUrl" target="_blank" rel="noopener">{{ 'home.route' | translate }}</a>
+    <a class="route" [href]="routeUrl" target="_blank" rel="noopener">{{
+      'home.route' | translate
+    }}</a>
   </div>
 </section>

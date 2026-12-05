@@ -3,8 +3,11 @@ import { byText, click, Page, visit } from './testing/visit';
 describe('Station 2 chronicle', () => {
   const tabs = (page: Page) => [...page.el.querySelectorAll<HTMLElement>('[role="tab"]')];
   const tab = (page: Page, name: string) => tabs(page).find((t) => t.textContent?.includes(name));
-  const entries = (page: Page) => [...page.el.querySelectorAll<HTMLElement>('[role="tabpanel"] li')];
-  const entry = (page: Page, year: string) => entries(page).find((li) => li.textContent?.trim().startsWith(year));
+  const entries = (page: Page) => [
+    ...page.el.querySelectorAll<HTMLElement>('[role="tabpanel"] li'),
+  ];
+  const entry = (page: Page, year: string) =>
+    entries(page).find((li) => li.textContent?.trim().startsWith(year));
   const toggle = (li: HTMLElement | undefined) => li?.querySelector('button[aria-expanded]');
 
   it('groups the chronicle into named eras with their year ranges', async () => {
@@ -22,18 +25,34 @@ describe('Station 2 chronicle', () => {
 
   it('names the eras in Italian', async () => {
     const page = await visit('/2', 'it');
-    expect(tabs(page).map((t) => t.textContent?.replace(/\s+/g, ' ').trim())[1]).toBe('Fioritura e guerre 1885–1945');
+    expect(tabs(page).map((t) => t.textContent?.replace(/\s+/g, ' ').trim())[1]).toBe(
+      'Fioritura e guerre 1885–1945',
+    );
   });
 
   it('shows only the entries of the chosen era', async () => {
     const page = await visit('/2', 'de');
-    expect(entries(page).map((li) => li.textContent?.trim().slice(0, 4))).toEqual(['1821', '1832', '1837', '1838', '1877']);
+    expect(entries(page).map((li) => li.textContent?.trim().slice(0, 4))).toEqual([
+      '1821',
+      '1832',
+      '1837',
+      '1838',
+      '1877',
+    ]);
 
     await click(page, tab(page, 'Neubeginn'));
 
     expect(tab(page, 'Neubeginn')?.getAttribute('aria-selected')).toBe('true');
     expect(entries(page).map((li) => li.textContent?.trim().slice(0, 4))).toEqual([
-      '1947', '1948', '1950', '1955', '1957', '1963', '1966', '1971', '1977',
+      '1947',
+      '1948',
+      '1950',
+      '1955',
+      '1957',
+      '1963',
+      '1966',
+      '1971',
+      '1977',
     ]);
   });
 
@@ -99,7 +118,9 @@ describe('Terms of office', () => {
     const kapellmeister = rows(page, 'Kapellmeister');
 
     expect(kapellmeister.length).toBe(16);
-    expect(kapellmeister.filter((r) => r.startsWith('Andrä Mittich'))).toEqual(['Andrä Mittich 1904–1907, 1911–1912']);
+    expect(kapellmeister.filter((r) => r.startsWith('Andrä Mittich'))).toEqual([
+      'Andrä Mittich 1904–1907, 1911–1912',
+    ]);
     expect(kapellmeister).toContain('Matthias Außerhofer 1878');
     expect(kapellmeister.at(-1)).toBe('Sigisbert Mutschlechner seit 2012');
     expect(page.text()).toContain('Am längsten im Amt: Johann Baur, 44 Jahre.');

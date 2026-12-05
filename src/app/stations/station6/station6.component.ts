@@ -9,10 +9,9 @@ import { GalleryComponent, GalleryImage } from '../../gallery/gallery.component'
   selector: 'app-station6',
   imports: [StationPageComponent, TranslateDirective, QuoteComponent, GalleryComponent],
   templateUrl: './station6.component.html',
-  styleUrl: './station6.component.scss'
+  styleUrl: './station6.component.scss',
 })
 export class Station6Component {
-
   gallery1: GalleryImage[] = [
     { src: 'assets/images/stage6/Ensemblespiel.jpg', caption: 's6_sh5_img1' },
     { src: 'assets/images/stage6/Instrumentvorstellung%202008.JPG', caption: 's6_sh5_img2' },

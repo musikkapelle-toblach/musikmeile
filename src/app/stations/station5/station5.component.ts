@@ -6,12 +6,17 @@ import { GalleryComponent, GalleryImage } from '../../gallery/gallery.component'
 
 @Component({
   selector: 'app-station5',
-  imports: [StationPageComponent, TranslateDirective, TranslatePipe, ImageViewComponent, GalleryComponent],
+  imports: [
+    StationPageComponent,
+    TranslateDirective,
+    TranslatePipe,
+    ImageViewComponent,
+    GalleryComponent,
+  ],
   templateUrl: './station5.component.html',
-  styleUrl: './station5.component.scss'
+  styleUrl: './station5.component.scss',
 })
 export class Station5Component {
-
   gallery1: GalleryImage[] = [
     { src: 'assets/images/stage5/IMG_0425.JPG', caption: 's5_sh2_img1' },
     { src: 'assets/images/stage5/IMG_0403.JPG', caption: 's5_sh2_img2' },

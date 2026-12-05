@@ -39,7 +39,9 @@ export async function visit(url: string, lang: Lang): Promise<Page> {
   TestBed.configureTestingModule({
     providers: [
       ...appConfig.providers,
-      provideTranslateLoader(() => ({ getTranslation: (l: string) => of(translations[l as Lang]) })),
+      provideTranslateLoader(() => ({
+        getTranslation: (l: string) => of(translations[l as Lang]),
+      })),
     ],
   });
   const translate = TestBed.inject(TranslateService);
@@ -73,7 +75,11 @@ export async function click(page: Page, el: Element | null | undefined): Promise
 }
 
 /** Press a key on an element and re-render. */
-export async function press(page: Page, el: Element | null | undefined, key: string): Promise<void> {
+export async function press(
+  page: Page,
+  el: Element | null | undefined,
+  key: string,
+): Promise<void> {
   if (!el) throw new Error('nothing to press a key on');
   el.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
   await page.update();

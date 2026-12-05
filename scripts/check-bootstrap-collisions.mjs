@@ -26,11 +26,15 @@ const files = readdirSync('src/app', { recursive: true })
   .map((f) => join('src/app', f));
 
 const collisions = files.flatMap((file) =>
-  [...classes(readFileSync(file, 'utf8'))].filter((c) => bootstrap.has(c)).map((c) => `${file}: .${c}`),
+  [...classes(readFileSync(file, 'utf8'))]
+    .filter((c) => bootstrap.has(c))
+    .map((c) => `${file}: .${c}`),
 );
 
 if (collisions.length) {
-  console.error('Component classes that Bootstrap also styles (rename them):\n' + collisions.join('\n'));
+  console.error(
+    'Component classes that Bootstrap also styles (rename them):\n' + collisions.join('\n'),
+  );
   process.exit(1);
 }
 console.log(`No Bootstrap class collisions in ${files.length} component stylesheets.`);

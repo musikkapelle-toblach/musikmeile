@@ -1,4 +1,14 @@
-import { Component, computed, DestroyRef, ElementRef, inject, input, signal, viewChild, afterNextRender } from '@angular/core';
+import {
+  Component,
+  computed,
+  DestroyRef,
+  ElementRef,
+  inject,
+  input,
+  signal,
+  viewChild,
+  afterNextRender,
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { SteleComponent } from '../stele/stele.component';

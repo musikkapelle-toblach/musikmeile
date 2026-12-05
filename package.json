@@ -9,6 +9,8 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "lint": "ng lint && node scripts/check-bootstrap-collisions.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "i18n:extract": "ngx-translate-extract --input ./src --output ./public/assets/i18n/de.json --format json",
     "pwa": "ng build --configuration production && npx http-server -p 8080 -c-1 dist/musikmeile/browser"
   },

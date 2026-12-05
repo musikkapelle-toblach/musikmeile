@@ -17,12 +17,49 @@ export interface Station {
 }
 
 export const STATIONS: readonly Station[] = [
-  { nr: 1, lat: 46.7348535, lng: 12.222375, image: 'assets/images/stage1/titelfoto.jpg', imagePosition: 'center 80%', map: { x: 49.9, y: 32.3 } },
-  { nr: 2, lat: 46.734703, lng: 12.217904, image: 'assets/images/stage2/titelfoto.jpg', map: { x: 13.4, y: 34.7 } },
-  { nr: 3, lat: 46.7356064, lng: 12.2228392, image: 'assets/images/stage3/titelfoto.jpg', map: { x: 44.6, y: 28.2 } },
-  { nr: 4, lat: 46.7352774, lng: 12.2243213, image: 'assets/images/stage4/titelfoto.jpg', map: { x: 64.5, y: 27.8 } },
-  { nr: 5, lat: 46.7285359, lng: 12.2237059, image: 'assets/images/stage5/titelfoto.jpg', map: { x: 62.6, y: 67.3 } },
-  { nr: 6, lat: 46.7239792, lng: 12.225362, image: 'assets/images/stage6/titelfoto.jpg', map: { x: 68.3, y: 89.6 } },
+  {
+    nr: 1,
+    lat: 46.7348535,
+    lng: 12.222375,
+    image: 'assets/images/stage1/titelfoto.jpg',
+    imagePosition: 'center 80%',
+    map: { x: 49.9, y: 32.3 },
+  },
+  {
+    nr: 2,
+    lat: 46.734703,
+    lng: 12.217904,
+    image: 'assets/images/stage2/titelfoto.jpg',
+    map: { x: 13.4, y: 34.7 },
+  },
+  {
+    nr: 3,
+    lat: 46.7356064,
+    lng: 12.2228392,
+    image: 'assets/images/stage3/titelfoto.jpg',
+    map: { x: 44.6, y: 28.2 },
+  },
+  {
+    nr: 4,
+    lat: 46.7352774,
+    lng: 12.2243213,
+    image: 'assets/images/stage4/titelfoto.jpg',
+    map: { x: 64.5, y: 27.8 },
+  },
+  {
+    nr: 5,
+    lat: 46.7285359,
+    lng: 12.2237059,
+    image: 'assets/images/stage5/titelfoto.jpg',
+    map: { x: 62.6, y: 67.3 },
+  },
+  {
+    nr: 6,
+    lat: 46.7239792,
+    lng: 12.225362,
+    image: 'assets/images/stage6/titelfoto.jpg',
+    map: { x: 68.3, y: 89.6 },
+  },
 ];
 
 /** Translation keys of a Station's texts. */

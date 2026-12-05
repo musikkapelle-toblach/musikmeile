@@ -7,7 +7,8 @@ describe('Photo gallery', () => {
   /** The "n / total" counter on the photo. */
   const counter = (page: Page) => frame(page).textContent?.match(/\d+ \/ \d+/)?.[0];
   const caption = (page: Page) => frame(page).querySelector('figcaption')?.textContent?.trim();
-  const button = (page: Page, label: string) => gallery(page).querySelector<HTMLElement>(`button[aria-label="${label}"]`);
+  const button = (page: Page, label: string) =>
+    gallery(page).querySelector<HTMLElement>(`button[aria-label="${label}"]`);
   const lightbox = (page: Page) => gallery(page).querySelector('dialog');
 
   it('starts at the first photo with its caption below', async () => {
@@ -45,7 +46,9 @@ describe('Photo gallery', () => {
     await click(page, button(page, 'Vergrößern'));
 
     expect(lightbox(page)?.open).toBe(true);
-    expect(lightbox(page)?.querySelector('img')?.getAttribute('alt')).toBe('Spiel bei Messfeiern - hier der Jägermesse');
+    expect(lightbox(page)?.querySelector('img')?.getAttribute('alt')).toBe(
+      'Spiel bei Messfeiern - hier der Jägermesse',
+    );
     expect(lightbox(page)?.textContent).toContain('Spiel bei Messfeiern - hier der Jägermesse');
 
     await press(page, lightbox(page), 'Escape');
@@ -59,9 +62,13 @@ describe('Photo gallery', () => {
     await press(page, lightbox(page), 'ArrowRight');
     await press(page, lightbox(page), 'ArrowRight');
 
-    expect(lightbox(page)?.querySelector('img')?.getAttribute('alt')).toBe('Feierliche (lange) Prozession (1982)');
+    expect(lightbox(page)?.querySelector('img')?.getAttribute('alt')).toBe(
+      'Feierliche (lange) Prozession (1982)',
+    );
     await press(page, lightbox(page), 'ArrowLeft');
-    expect(lightbox(page)?.querySelector('img')?.getAttribute('alt')).toBe('Spiel bei Messfeiern - hier der Jägermesse');
+    expect(lightbox(page)?.querySelector('img')?.getAttribute('alt')).toBe(
+      'Spiel bei Messfeiern - hier der Jägermesse',
+    );
   });
 
   it('closes the full-screen view with the close button', async () => {

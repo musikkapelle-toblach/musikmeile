@@ -8,9 +8,17 @@ import { GalleryComponent, GalleryImage } from '../../gallery/gallery.component'
 
 @Component({
   selector: 'app-station3',
-  imports: [StationPageComponent, TranslateDirective, TranslatePipe, ImageViewComponent, TimelineComponent, GalleryComponent, FunctionCardsComponent],
+  imports: [
+    StationPageComponent,
+    TranslateDirective,
+    TranslatePipe,
+    ImageViewComponent,
+    TimelineComponent,
+    GalleryComponent,
+    FunctionCardsComponent,
+  ],
   templateUrl: './station3.component.html',
-  styleUrl: './station3.component.scss'
+  styleUrl: './station3.component.scss',
 })
 export class Station3Component {
   /** "organisatorisch": the committee, led by the Obmann/Obfrau. */
@@ -36,14 +44,14 @@ export class Station3Component {
   ];
 
   obmaenner: TimelineEntry[] = [
-    {title: 'Franz Strobl', from: 1947, to: 1962},
-    {title: 'Franz Troger', from: 1963, to: 1968},
-    {title: 'Franz Strobl', from: 1969, to: 1975},
-    {title: 'Andreas Walder', from: 1975, to: 1987},
-    {title: 'Karl Stoll', from: 1988, to: 1996},
-    {title: 'Felix Steinwandter', from: 1997, to: 2006},
-    {title: 'Hermann Rienzner', from: 2006, to: 2015},
-    {title: 'Stefan Taschler', from: 2016, to: undefined},
+    { title: 'Franz Strobl', from: 1947, to: 1962 },
+    { title: 'Franz Troger', from: 1963, to: 1968 },
+    { title: 'Franz Strobl', from: 1969, to: 1975 },
+    { title: 'Andreas Walder', from: 1975, to: 1987 },
+    { title: 'Karl Stoll', from: 1988, to: 1996 },
+    { title: 'Felix Steinwandter', from: 1997, to: 2006 },
+    { title: 'Hermann Rienzner', from: 2006, to: 2015 },
+    { title: 'Stefan Taschler', from: 2016, to: undefined },
   ];
   gallery1: GalleryImage[] = [
     { src: 'assets/images/stage3/religioes/Kriegerfriedhof.JPG', caption: 's3_sh5_img1' },

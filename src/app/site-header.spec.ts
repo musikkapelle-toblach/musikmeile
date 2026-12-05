@@ -1,19 +1,29 @@
 import { byText, click, visit } from './testing/visit';
 
 describe('Site header', () => {
-  const steleLinks = (el: HTMLElement, label = 'Stationen') =>
-    [...el.querySelectorAll<HTMLAnchorElement>(`header nav[aria-label="${label}"] a`)];
+  const steleLinks = (el: HTMLElement, label = 'Stationen') => [
+    ...el.querySelectorAll<HTMLAnchorElement>(`header nav[aria-label="${label}"] a`),
+  ];
 
   it('leads to the six Stations through their Stelen', async () => {
     const page = await visit('/', 'de');
 
-    expect(steleLinks(page.el).map((a) => a.getAttribute('href'))).toEqual(['/1', '/2', '/3', '/4', '/5', '/6']);
+    expect(steleLinks(page.el).map((a) => a.getAttribute('href'))).toEqual([
+      '/1',
+      '/2',
+      '/3',
+      '/4',
+      '/5',
+      '/6',
+    ]);
     expect(steleLinks(page.el)[2].getAttribute('aria-label')).toBe('Station 3 · organisatorisch');
   });
 
   it('names the Stations in Italian', async () => {
     const page = await visit('/', 'it');
-    expect(steleLinks(page.el, 'Stazioni')[2].getAttribute('aria-label')).toBe('Stazione 3 · organizzazione');
+    expect(steleLinks(page.el, 'Stazioni')[2].getAttribute('aria-label')).toBe(
+      'Stazione 3 · organizzazione',
+    );
   });
 
   it('marks the current Station', async () => {

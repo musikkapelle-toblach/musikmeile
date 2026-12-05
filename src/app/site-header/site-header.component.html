@@ -1,11 +1,18 @@
 <header class="top">
   <a class="brand" routerLink="/" [attr.aria-label]="'ui.home' | translate">
-    <img src="assets/images/logo200.png" [alt]="'ui.logo_alt' | translate">
+    <img src="assets/images/logo200.png" [alt]="'ui.logo_alt' | translate" />
   </a>
   <nav class="stations" [attr.aria-label]="'ui.stations' | translate">
     @for (s of stations; track s.nr) {
-      <a [routerLink]="'/' + s.nr" routerLinkActive #rla="routerLinkActive" ariaCurrentWhenActive="page"
-         [attr.aria-label]="'ui.station_label' | translate: { nr: s.nr, keyword: (s.keyword | translate) }">
+      <a
+        [routerLink]="'/' + s.nr"
+        routerLinkActive
+        #rla="routerLinkActive"
+        ariaCurrentWhenActive="page"
+        [attr.aria-label]="
+          'ui.station_label' | translate: { nr: s.nr, keyword: (s.keyword | translate) }
+        "
+      >
         <app-stele [nr]="s.nr" [size]="14" [filled]="rla.isActive" />
         <small aria-hidden="true">{{ s.nr }}</small>
       </a>
@@ -13,7 +20,9 @@
   </nav>
   <div class="lang" role="group" [attr.aria-label]="'ui.language' | translate">
     @for (l of languages; track l) {
-      <button type="button" [attr.lang]="l" [attr.aria-pressed]="lang() === l" (click)="use(l)">{{ l.toUpperCase() }}</button>
+      <button type="button" [attr.lang]="l" [attr.aria-pressed]="lang() === l" (click)="use(l)">
+        {{ l.toUpperCase() }}
+      </button>
     }
   </div>
   <i class="read-progress" [style.transform]="'scaleX(' + progress() + ')'" aria-hidden="true"></i>

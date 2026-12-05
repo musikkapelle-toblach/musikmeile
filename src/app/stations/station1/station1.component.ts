@@ -7,7 +7,6 @@ import { ImageViewComponent } from '../../image-view/image-view.component';
   selector: 'app-station1',
   imports: [StationPageComponent, TranslateDirective, TranslatePipe, ImageViewComponent],
   templateUrl: './station1.component.html',
-  styleUrl: './station1.component.scss'
+  styleUrl: './station1.component.scss',
 })
-export class Station1Component {
-}
+export class Station1Component {}

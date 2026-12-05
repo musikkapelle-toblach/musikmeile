@@ -4,41 +4,100 @@
     <div class="track" #track (scroll)="onScroll()">
       @for (img of images(); track img.src; let i = $index) {
         <div class="slide" [attr.aria-hidden]="i !== index()">
-          <img class="bg" [src]="img.src" alt="" loading="lazy">
-          <img class="img" [src]="img.src" [alt]="img.caption | translate" loading="lazy" (click)="open()">
+          <img class="bg" [src]="img.src" alt="" loading="lazy" />
+          <img
+            class="img"
+            [src]="img.src"
+            [alt]="img.caption | translate"
+            loading="lazy"
+            (click)="open()"
+          />
         </div>
       }
     </div>
     @if (total > 1) {
-      <button type="button" class="arrow prev" [attr.aria-label]="'gallery.prev' | translate" [disabled]="index() === 0"
-              (click)="go(index() - 1)">‹</button>
-      <button type="button" class="arrow next" [attr.aria-label]="'gallery.next' | translate" [disabled]="index() === total - 1"
-              (click)="go(index() + 1)">›</button>
+      <button
+        type="button"
+        class="arrow prev"
+        [attr.aria-label]="'gallery.prev' | translate"
+        [disabled]="index() === 0"
+        (click)="go(index() - 1)"
+      >
+        ‹
+      </button>
+      <button
+        type="button"
+        class="arrow next"
+        [attr.aria-label]="'gallery.next' | translate"
+        [disabled]="index() === total - 1"
+        (click)="go(index() + 1)"
+      >
+        ›
+      </button>
     }
     <span class="count">{{ index() + 1 }} / {{ total }}</span>
-    <button type="button" class="zoom" [attr.aria-label]="'gallery.zoom' | translate" (click)="open()">⤢</button>
+    <button
+      type="button"
+      class="zoom"
+      [attr.aria-label]="'gallery.zoom' | translate"
+      (click)="open()"
+    >
+      ⤢
+    </button>
   </div>
   <figcaption class="caption" aria-live="polite">{{ current().caption | translate }}</figcaption>
   @if (total > 1) {
     <div class="thumbs">
       @for (img of images(); track img.src; let i = $index) {
-        <button type="button" [attr.aria-current]="i === index()"
-                [attr.aria-label]="'gallery.photo' | translate: { n: i + 1, total: total }" (click)="go(i)">
-          <img [src]="img.src" alt="" loading="lazy">
+        <button
+          type="button"
+          [attr.aria-current]="i === index()"
+          [attr.aria-label]="'gallery.photo' | translate: { n: i + 1, total: total }"
+          (click)="go(i)"
+        >
+          <img [src]="img.src" alt="" loading="lazy" />
         </button>
       }
     </div>
   }
 </figure>
 
-<dialog #lightbox class="lightbox" (click)="onLightboxClick($event)" (keydown)="onLightboxKey($event)">
-  <img [src]="current().src" [alt]="current().caption | translate">
-  <p class="lb-caption">{{ current().caption | translate }} <span>{{ index() + 1 }} / {{ total }}</span></p>
+<dialog
+  #lightbox
+  class="lightbox"
+  (click)="onLightboxClick($event)"
+  (keydown)="onLightboxKey($event)"
+>
+  <img [src]="current().src" [alt]="current().caption | translate" />
+  <p class="lb-caption">
+    {{ current().caption | translate }} <span>{{ index() + 1 }} / {{ total }}</span>
+  </p>
   @if (total > 1) {
-    <button type="button" class="arrow prev" [attr.aria-label]="'gallery.prev' | translate" [disabled]="index() === 0"
-            (click)="go(index() - 1, false)">‹</button>
-    <button type="button" class="arrow next" [attr.aria-label]="'gallery.next' | translate" [disabled]="index() === total - 1"
-            (click)="go(index() + 1, false)">›</button>
+    <button
+      type="button"
+      class="arrow prev"
+      [attr.aria-label]="'gallery.prev' | translate"
+      [disabled]="index() === 0"
+      (click)="go(index() - 1, false)"
+    >
+      ‹
+    </button>
+    <button
+      type="button"
+      class="arrow next"
+      [attr.aria-label]="'gallery.next' | translate"
+      [disabled]="index() === total - 1"
+      (click)="go(index() + 1, false)"
+    >
+      ›
+    </button>
   }
-  <button type="button" class="close" [attr.aria-label]="'gallery.close' | translate" (click)="close()">✕</button>
+  <button
+    type="button"
+    class="close"
+    [attr.aria-label]="'gallery.close' | translate"
+    (click)="close()"
+  >
+    ✕
+  </button>
 </dialog>

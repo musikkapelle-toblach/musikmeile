@@ -5,7 +5,12 @@
 @if (isChronicle()) {
   <div class="eras" role="tablist" [attr.aria-label]="'timeline.eras' | translate">
     @for (e of eras(); track e.name) {
-      <button type="button" role="tab" [attr.aria-selected]="$index === eraIdx()" (click)="selectEra($index)">
+      <button
+        type="button"
+        role="tab"
+        [attr.aria-selected]="$index === eraIdx()"
+        (click)="selectEra($index)"
+      >
         <span class="dot" aria-hidden="true"></span>
         <strong>{{ e.name | translate }}</strong>&ngsp;
         <small>{{ e.range }}</small>
@@ -17,16 +22,21 @@
     <ol class="events">
       @for (e of era().entries; track e.title + e.text) {
         <li [class.open]="openIdx() === $index">
-          <button type="button" class="entry" [attr.aria-expanded]="openIdx() === $index" (click)="toggle($index)">
+          <button
+            type="button"
+            class="entry"
+            [attr.aria-expanded]="openIdx() === $index"
+            (click)="toggle($index)"
+          >
             <span class="year">{{ e.title }}</span>
             <span class="text">{{ e.text! | translate }}</span>
             @if (e.image && openIdx() !== $index) {
-              <img class="thumb" [src]="e.image" alt="" loading="lazy">
+              <img class="thumb" [src]="e.image" alt="" loading="lazy" />
             }
             <span class="chev" aria-hidden="true">›</span>
           </button>
           @if (e.image && openIdx() === $index) {
-            <img class="photo" [src]="e.image" [alt]="e.title">
+            <img class="photo" [src]="e.image" [alt]="e.title" />
           }
         </li>
       }
@@ -54,7 +64,12 @@
           </div>
           <div class="track" aria-hidden="true">
             @for (t of p.terms; track t.from) {
-              <span class="bar" [class.open]="t.open" [style.left.%]="pos(t.from)" [style.width.%]="pos(t.to + 1) - pos(t.from)"></span>
+              <span
+                class="bar"
+                [class.open]="t.open"
+                [style.left.%]="pos(t.from)"
+                [style.width.%]="pos(t.to + 1) - pos(t.from)"
+              ></span>
             }
           </div>
         </li>

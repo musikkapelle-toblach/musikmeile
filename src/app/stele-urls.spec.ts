@@ -27,7 +27,9 @@ describe('Stele URLs', () => {
 
   it('/ shows the home page', async () => {
     const page = await visit('/', 'de');
-    expect(page.el.querySelector('main h1')?.textContent).toContain('Eine Zeitreise in sechs Kapiteln.');
+    expect(page.el.querySelector('main h1')?.textContent).toContain(
+      'Eine Zeitreise in sechs Kapiteln.',
+    );
   });
 
   it('/imprint shows the imprint', async () => {

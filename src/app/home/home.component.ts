@@ -12,7 +12,11 @@ import { KEY_YEARS, paddedNr, STATIONS, stationKeys, walkingRouteUrl } from '../
   styleUrl: './home.component.scss',
 })
 export class HomeComponent {
-  protected readonly stations = STATIONS.map((s) => ({ ...s, keys: stationKeys(s.nr), paddedNr: paddedNr(s.nr) }));
+  protected readonly stations = STATIONS.map((s) => ({
+    ...s,
+    keys: stationKeys(s.nr),
+    paddedNr: paddedNr(s.nr),
+  }));
   protected readonly years = KEY_YEARS;
   protected readonly yearIdx = signal(0);
   protected readonly entry = computed(() => {

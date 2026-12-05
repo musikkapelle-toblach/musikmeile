@@ -4,15 +4,16 @@
 
 @font-face {
   font-family: $grotesque;
-  src: url(/assets/fonts/acherus-grotesque-light.ttf) format("truetype");
+  src: url(/assets/fonts/acherus-grotesque-light.ttf) format('truetype');
 }
 
 @font-face {
   font-family: $bambusa;
-  src: url('/assets/fonts/Bambusa Pro Regular.ttf') format("truetype");
+  src: url('/assets/fonts/Bambusa Pro Regular.ttf') format('truetype');
 }
 
-html, body {
+html,
+body {
   background-color: $paper;
   color: #222;
   font-family: $grotesque, Georgia, serif;
@@ -52,7 +53,7 @@ p {
 }
 
 figcaption p {
-  font-size: .95rem;
+  font-size: 0.95rem;
   color: #555;
 }
 

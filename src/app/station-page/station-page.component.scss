@@ -1,60 +1,228 @@
 @use '../../palette' as *;
 
-:host { display: block; }
+:host {
+  display: block;
+}
 
-.mini { margin: 0; text-transform: uppercase; letter-spacing: .16em; font-size: 11px; font-weight: 700; color: $red; text-align: left; }
+.mini {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 11px;
+  font-weight: 700;
+  color: $red;
+  text-align: left;
+}
 
 // Opener: the Station photo with kicker, Bambusa keyword and title.
-.opener { min-height: 78vh; display: flex; align-items: flex-end; background-size: cover; background-position: center; background-color: #222; }
+.opener {
+  min-height: 78vh;
+  display: flex;
+  align-items: flex-end;
+  background-size: cover;
+  background-position: center;
+  background-color: #222;
+}
 // On phones the opener leaves room for the short facts and the quiz on the first screen.
-@media (max-width: 600px) { .opener { min-height: 48svh; } }
-.opener-text { container-type: inline-size; max-width: 1100px; width: 100%; margin: 0 auto; padding: 30px 24px; color: #fff;
-  text-shadow: 0 1px 12px #000a, 0 0 2px #0008; }
-.kicker { margin: 0; text-transform: uppercase; letter-spacing: .16em; font-size: 12px; opacity: .85; color: #fff; text-align: left; }
-.bambusa { @include bambusa(8rem); margin: 0; color: #fff; }
-h1 { margin: 0; padding: 0; color: #fff; font-family: inherit; text-align: left; font-size: clamp(1.4rem, 4vw, 2.2rem); }
+@media (max-width: 600px) {
+  .opener {
+    min-height: 48svh;
+  }
+}
+.opener-text {
+  container-type: inline-size;
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 30px 24px;
+  color: #fff;
+  text-shadow:
+    0 1px 12px #000a,
+    0 0 2px #0008;
+}
+.kicker {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 12px;
+  opacity: 0.85;
+  color: #fff;
+  text-align: left;
+}
+.bambusa {
+  @include bambusa(8rem);
+  margin: 0;
+  color: #fff;
+}
+h1 {
+  margin: 0;
+  padding: 0;
+  color: #fff;
+  font-family: inherit;
+  text-align: left;
+  font-size: clamp(1.4rem, 4vw, 2.2rem);
+}
 
 // Side column (from 900px) and article.
-.layout { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; padding: 30px 20px; }
-.aside { display: none; }
-@media (min-width: 900px) {
-  .layout { grid-template-columns: 240px minmax(0, 1fr); }
-  .aside { display: block; position: sticky; top: 90px; align-self: start; }
+.layout {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+  padding: 30px 20px;
 }
-.stele-fill { position: relative; width: 70px; }
-.fill { position: absolute; inset: 0; transition: clip-path .1s; }
-.sections { margin-top: 20px; display: flex; flex-direction: column; gap: 2px; }
-.sections .mini { margin-bottom: 6px; }
-.sections button { all: unset; cursor: pointer; font-family: $bambusa; color: #555; font-size: 1.15rem; line-height: 1.35; }
+.aside {
+  display: none;
+}
+@media (min-width: 900px) {
+  .layout {
+    grid-template-columns: 240px minmax(0, 1fr);
+  }
+  .aside {
+    display: block;
+    position: sticky;
+    top: 90px;
+    align-self: start;
+  }
+}
+.stele-fill {
+  position: relative;
+  width: 70px;
+}
+.fill {
+  position: absolute;
+  inset: 0;
+  transition: clip-path 0.1s;
+}
+.sections {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.sections .mini {
+  margin-bottom: 6px;
+}
+.sections button {
+  all: unset;
+  cursor: pointer;
+  font-family: $bambusa;
+  color: #555;
+  font-size: 1.15rem;
+  line-height: 1.35;
+}
 // The Station text is the container its Bambusa subheadings scale with.
-.full { container-type: inline-size; }
+.full {
+  container-type: inline-size;
+}
 
-.sections button:hover, .sections button:focus-visible { color: $red; }
+.sections button:hover,
+.sections button:focus-visible {
+  color: $red;
+}
 
-.article { max-width: 700px; min-width: 0; }
+.article {
+  max-width: 700px;
+  min-width: 0;
+}
 
-.standfirst { list-style: none; margin: 0; padding: 0; }
-.standfirst li { font-size: 1.35rem; line-height: 1.5; color: #222; font-weight: 700; margin-bottom: .4em; }
+.standfirst {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.standfirst li {
+  font-size: 1.35rem;
+  line-height: 1.5;
+  color: #222;
+  font-weight: 700;
+  margin-bottom: 0.4em;
+}
 
 // "Raten Sie mal": both faces share one grid cell, so the card is as tall as its longer face.
-.quiz { perspective: 900px; display: grid; min-height: 200px; margin: 30px 0; cursor: pointer; }
-.quiz:focus-visible { outline: 3px solid $red; outline-offset: 4px; }
-.face { grid-area: 1 / 1; padding: 24px; backface-visibility: hidden; transition: transform .5s;
-  display: flex; flex-direction: column; justify-content: center; }
-.face p { text-align: left; color: inherit; margin: 6px 0; line-height: 1.4; }
-.front { background: $yellow; }
-.front .question { font-size: 1.3rem; }
-.front .hint { font-size: 13px; opacity: .7; }
-.back { background: #222; color: #fff; transform: rotateY(180deg); }
-.back .mini { color: $yellow; font-size: 14px; }
-.back .reveal { font-size: 1.1rem; }
-.quiz.flipped .front { transform: rotateY(-180deg); }
-.quiz.flipped .back { transform: rotateY(0); }
-@media (prefers-reduced-motion: reduce) { .face { transition: none; } }
+.quiz {
+  perspective: 900px;
+  display: grid;
+  min-height: 200px;
+  margin: 30px 0;
+  cursor: pointer;
+}
+.quiz:focus-visible {
+  outline: 3px solid $red;
+  outline-offset: 4px;
+}
+.face {
+  grid-area: 1 / 1;
+  padding: 24px;
+  backface-visibility: hidden;
+  transition: transform 0.5s;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.face p {
+  text-align: left;
+  color: inherit;
+  margin: 6px 0;
+  line-height: 1.4;
+}
+.front {
+  background: $yellow;
+}
+.front .question {
+  font-size: 1.3rem;
+}
+.front .hint {
+  font-size: 13px;
+  opacity: 0.7;
+}
+.back {
+  background: #222;
+  color: #fff;
+  transform: rotateY(180deg);
+}
+.back .mini {
+  color: $yellow;
+  font-size: 14px;
+}
+.back .reveal {
+  font-size: 1.1rem;
+}
+.quiz.flipped .front {
+  transform: rotateY(-180deg);
+}
+.quiz.flipped .back {
+  transform: rotateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .face {
+    transition: none;
+  }
+}
 
 // Next-Station teaser.
-.next { container-type: inline-size; display: flex; flex-direction: column; justify-content: flex-end; min-height: 260px; margin-top: 50px;
-  padding: 26px; background-size: cover; background-position: center; color: #fff; text-decoration: none; }
-.next small { text-transform: uppercase; letter-spacing: .16em; }
-.next .bambusa { @include bambusa(3.5rem); color: #fff; }
-.next strong { font-size: 1.3rem; }
+.next {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 260px;
+  margin-top: 50px;
+  padding: 26px;
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+  text-decoration: none;
+}
+.next small {
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+.next .bambusa {
+  @include bambusa(3.5rem);
+  color: #fff;
+}
+.next strong {
+  font-size: 1.3rem;
+}

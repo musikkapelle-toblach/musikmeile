@@ -1,7 +1,8 @@
 import { byText, visit } from './testing/visit';
 
 describe('Station 3 offices', () => {
-  const offices = (el: HTMLElement) => [...el.querySelectorAll('main h3')].map((h) => h.textContent?.trim());
+  const offices = (el: HTMLElement) =>
+    [...el.querySelectorAll('main h3')].map((h) => h.textContent?.trim());
 
   it('shows all 14 offices as cards', async () => {
     const page = await visit('/3', 'de');
@@ -28,8 +29,12 @@ describe('Station 3 offices', () => {
   it('sets the leading office of each group apart', async () => {
     const page = await visit('/3', 'de');
 
-    expect(byText(page.el, 'Führt den Verein')?.parentElement?.querySelector('h3')?.textContent?.trim()).toBe('Obmann/Obfrau');
-    expect(byText(page.el, 'Führt musikalisch')?.parentElement?.querySelector('h3')?.textContent?.trim()).toBe('Kapellmeister/in');
+    expect(
+      byText(page.el, 'Führt den Verein')?.parentElement?.querySelector('h3')?.textContent?.trim(),
+    ).toBe('Obmann/Obfrau');
+    expect(
+      byText(page.el, 'Führt musikalisch')?.parentElement?.querySelector('h3')?.textContent?.trim(),
+    ).toBe('Kapellmeister/in');
   });
 
   it('reads in Italian', async () => {
@@ -37,7 +42,13 @@ describe('Station 3 offices', () => {
 
     expect(offices(page.el)).toHaveLength(14);
     expect(offices(page.el)).toContain('Tesoriera/Tesoriere');
-    expect(byText(page.el, 'Guida l’associazione')?.parentElement?.querySelector('h3')?.textContent?.trim()).toBe('Presidente');
-    expect(byText(page.el, 'Guida musicale')?.parentElement?.querySelector('h3')?.textContent?.trim()).toBe('Capobanda');
+    expect(
+      byText(page.el, 'Guida l’associazione')
+        ?.parentElement?.querySelector('h3')
+        ?.textContent?.trim(),
+    ).toBe('Presidente');
+    expect(
+      byText(page.el, 'Guida musicale')?.parentElement?.querySelector('h3')?.textContent?.trim(),
+    ).toBe('Capobanda');
   });
 });

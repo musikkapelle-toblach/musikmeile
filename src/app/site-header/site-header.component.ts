@@ -15,7 +15,10 @@ import { STATIONS, stationKeys } from '../stations/stations';
 })
 export class SiteHeaderComponent {
   private readonly translate = inject(TranslateService);
-  protected readonly stations = STATIONS.map((s) => ({ nr: s.nr, keyword: stationKeys(s.nr).keyword }));
+  protected readonly stations = STATIONS.map((s) => ({
+    nr: s.nr,
+    keyword: stationKeys(s.nr).keyword,
+  }));
   protected readonly languages = ['de', 'it'];
   protected readonly lang = computed(() => this.translate.currentLang());
   protected readonly progress = inject(ScrollProgress).progress;
