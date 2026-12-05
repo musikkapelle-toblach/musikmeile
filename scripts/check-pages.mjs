@@ -1,6 +1,6 @@
 // Loads every page of the production build in a real browser (jsdom, used by the unit tests,
 // cannot see layout) and fails when
-// - text sticks out past the right edge of the screen, on phone widths in DE and IT;
+// - text sticks out past the right edge of the screen, on phone widths in DE, IT and EN;
 // - a page shows an image that is missing from the build, or whose file name is not plain
 //   ASCII (macOS stores umlauts differently, so such names break between machines).
 //
@@ -18,7 +18,7 @@ const arg = (name, fallback) => {
 const ROOT = 'dist/musikmeile/browser';
 const ROUTES = arg('routes', '/,/1,/2,/3,/4,/5,/6,/imprint').split(',');
 const WIDTHS = arg('widths', '320,375').split(',').map(Number);
-const LOCALES = { de: 'de-DE', it: 'it-IT' }; // the app picks its language from the browser
+const LOCALES = { de: 'de-DE', it: 'it-IT', en: 'en-GB' }; // the app picks its language from the browser
 const SHOTS = arg('shots');
 
 if (!existsSync(join(ROOT, 'index.html'))) {
@@ -139,5 +139,5 @@ if (failures.length) {
   process.exit(1);
 }
 console.log(
-  `No overflow on ${ROUTES.length} pages × ${WIDTHS.join('/')}px × DE/IT; all ${images.size} images present with plain names.`,
+  `No overflow on ${ROUTES.length} pages × ${WIDTHS.join('/')}px × DE/IT/EN; all ${images.size} images present with plain names.`,
 );

@@ -225,6 +225,7 @@
   "priv_tls": "Crittografia",
   "priv_tls_p1": "Questo sito viene trasmesso esclusivamente tramite una connessione cifrata (HTTPS con TLS). Lo riconosce da “https://” nella barra degli indirizzi e dal simbolo del lucchetto nel browser.",
   "priv_date": "Aggiornato: dicembre 2026",
+  "imp_translation_note": "Questa pagina è disponibile in tedesco, italiano e inglese. In caso di divergenze fa fede la versione tedesca o italiana.",
   "station1": {
     "title": "Il Miglio della musica come opera d’arte",
     "place": "Padiglione",

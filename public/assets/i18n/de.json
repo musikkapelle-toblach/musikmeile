@@ -225,6 +225,7 @@
   "priv_tls": "Verschlüsselung",
   "priv_tls_p1": "Diese Website wird ausschließlich über eine verschlüsselte Verbindung (HTTPS mit TLS) ausgeliefert. Sie erkennen das an „https://“ in der Adresszeile und am Schloss-Symbol Ihres Browsers.",
   "priv_date": "Stand: Dezember 2026",
+  "imp_translation_note": "Diese Seite gibt es auf Deutsch, Italienisch und Englisch. Bei Abweichungen gilt die deutsche oder italienische Fassung.",
   "station1": {
     "title": "Die Musikmeile als Kunstwerk",
     "place": "Pavillon",

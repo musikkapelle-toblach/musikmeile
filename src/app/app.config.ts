@@ -12,9 +12,7 @@ import { provideTranslateService, TranslateService } from '@ngx-translate/core';
 import { firstValueFrom } from 'rxjs';
 import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
 import { routes } from './app.routes';
-
-const LANGUAGES = ['de', 'it'];
-const DEFAULT_LANGUAGE = 'it';
+import { DEFAULT_LANGUAGE, LANGUAGES } from './languages';
 
 export const appConfig: ApplicationConfig = {
   providers: [

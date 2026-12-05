@@ -5,8 +5,9 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { SteleComponent } from '../stele/stele.component';
 import { ScrollProgress } from '../scroll-progress';
 import { STATIONS, stationKeys } from '../stations/stations';
+import { LANGUAGES } from '../languages';
 
-/** Jubilee logo, the six Stelen as Station navigation, the DE/IT switch and the reading progress. */
+/** Jubilee logo, the six Stelen as Station navigation, the DE/IT/EN switch and the reading progress. */
 @Component({
   selector: 'app-site-header',
   imports: [RouterLink, RouterLinkActive, TranslatePipe, SteleComponent],
@@ -19,7 +20,7 @@ export class SiteHeaderComponent {
     nr: s.nr,
     keyword: stationKeys(s.nr).keyword,
   }));
-  protected readonly languages = ['de', 'it'];
+  protected readonly languages = LANGUAGES;
   protected readonly lang = computed(() => this.translate.currentLang());
   protected readonly progress = inject(ScrollProgress).progress;
 

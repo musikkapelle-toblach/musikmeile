@@ -6,16 +6,16 @@ import { visit } from './testing/visit';
  */
 describe('Stele URLs', () => {
   const stations = [
-    { url: '/1', de: 'künstlerisch', it: 'arte' },
-    { url: '/2', de: 'geschichtlich', it: 'storia' },
-    { url: '/3', de: 'organisatorisch', it: 'organizzazione' },
-    { url: '/4', de: 'klanglich', it: 'sonorità' },
-    { url: '/5', de: 'modisch', it: 'moda' },
-    { url: '/6', de: 'ausgebildet', it: 'formazione' },
+    { url: '/1', de: 'künstlerisch', it: 'arte', en: 'artistic' },
+    { url: '/2', de: 'geschichtlich', it: 'storia', en: 'historical' },
+    { url: '/3', de: 'organisatorisch', it: 'organizzazione', en: 'organisational' },
+    { url: '/4', de: 'klanglich', it: 'sonorità', en: 'sonorous' },
+    { url: '/5', de: 'modisch', it: 'moda', en: 'fashionable' },
+    { url: '/6', de: 'ausgebildet', it: 'formazione', en: 'trained' },
   ];
 
   for (const station of stations) {
-    for (const lang of ['de', 'it'] as const) {
+    for (const lang of ['de', 'it', 'en'] as const) {
       it(`${station.url} shows its Station in ${lang}`, async () => {
         const page = await visit(station.url, lang);
         // The opener: the Station's keyword above its title.
