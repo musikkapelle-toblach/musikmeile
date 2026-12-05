@@ -26,7 +26,7 @@
 <section class="stations" [attr.aria-label]="'home.chapters' | translate">
   @for (s of stations; track s.nr) {
     <a class="station" [class.rev]="s.nr % 2 === 0" [routerLink]="'/' + s.nr">
-      <div class="station-img" [style.background-image]="'url(' + s.image + ')'"></div>
+      <div class="station-img" [style.background-image]="'url(' + s.image + ')'" [style.background-position]="s.imagePosition"></div>
       <div class="station-text">
         <div class="num">{{ s.paddedNr }}</div>
         <div class="bambusa">{{ s.keys.keyword | translate }}</div>

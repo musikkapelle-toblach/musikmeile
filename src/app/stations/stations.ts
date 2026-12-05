@@ -10,12 +10,14 @@ export interface Station {
   lng: number;
   /** Photo of the opener and of the Station card on the home page. */
   image: string;
+  /** CSS background-position of the photo when it is cropped; centred if omitted. */
+  imagePosition?: string;
   /** Centre of the Station's numbered square on the brochure map, in % of the image. */
   map: { x: number; y: number };
 }
 
 export const STATIONS: readonly Station[] = [
-  { nr: 1, lat: 46.7348535, lng: 12.222375, image: 'assets/images/stage1/titelfoto.jpg', map: { x: 49.9, y: 32.3 } },
+  { nr: 1, lat: 46.7348535, lng: 12.222375, image: 'assets/images/stage1/titelfoto.jpg', imagePosition: 'center 80%', map: { x: 49.9, y: 32.3 } },
   { nr: 2, lat: 46.734703, lng: 12.217904, image: 'assets/images/stage2/titelfoto.jpg', map: { x: 13.4, y: 34.7 } },
   { nr: 3, lat: 46.7356064, lng: 12.2228392, image: 'assets/images/stage3/titelfoto.jpg', map: { x: 44.6, y: 28.2 } },
   { nr: 4, lat: 46.7352774, lng: 12.2243213, image: 'assets/images/stage4/titelfoto.jpg', map: { x: 64.5, y: 27.8 } },

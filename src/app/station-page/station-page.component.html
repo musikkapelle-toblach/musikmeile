@@ -1,4 +1,5 @@
-<section class="opener" [style.background-image]="'linear-gradient(#0000 40%, #000c), url(' + station().image + ')'">
+<section class="opener" [style.background-image]="'linear-gradient(#0000 40%, #000c), url(' + station().image + ')'"
+  [style.background-position]="station().imagePosition">
   <div class="opener-text">
     <p class="kicker">{{ 'ui.chapter_of' | translate: { nr: paddedNr() } }} · {{ keys().place | translate }}</p>
     <p class="bambusa">{{ keys().keyword | translate }}</p>
