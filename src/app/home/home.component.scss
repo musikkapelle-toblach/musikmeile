@@ -27,7 +27,7 @@
 .station:hover .station-img, .station:focus-visible .station-img { filter: none; }
 .num { font-size: 1rem; font-weight: 700; color: #aaa; letter-spacing: .2em; }
 .bambusa { @include bambusa(4.4rem); }
-.station h2 { font-family: inherit; color: #222; font-size: 1.6rem; padding: 0; margin: 0 0 .5rem; }
+.station h2 { font-family: inherit; color: #222; font-size: 1.6rem; white-space: normal; padding: 0; margin: 0 0 .5rem; }
 .station p { text-align: left; color: #444; }
 .read { color: $red; font-weight: 700; }
 @media (min-width: 800px) {
@@ -41,12 +41,13 @@
 .map img { width: 100%; display: block; }
 .hot { position: absolute; width: 9%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 2px; }
 .hot:hover, .hot:focus-visible { outline: 3px solid #fff; box-shadow: 0 0 0 6px #0004; }
-.pos-title { font-family: inherit; color: #222; font-size: 1.4rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: 8px 0 12px; }
+.pos-title { font-family: inherit; color: #222; font-size: 1.4rem; white-space: normal; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: 8px 0 12px; }
 .pos-title span { font-weight: 300; }
 ol { list-style: none; margin: 0; padding: 0; }
 ol a { display: flex; align-items: center; gap: 14px; padding: 10px 0; border-bottom: 1px solid $line; color: #222; text-decoration: none; }
 .n { font-weight: 700; font-size: 1.15rem; min-width: 26px; }
-.t { display: flex; flex-direction: column; min-width: 0; }
-.t em { font-style: normal; font-family: $bambusa; color: $red; font-size: 1.4rem; line-height: 1.15; }
+// The keyword shrinks with the row on narrow phones ("organisatorisch" is 10.7em wide).
+.t { flex: 1; display: flex; flex-direction: column; min-width: 0; container-type: inline-size; }
+.t em { font-style: normal; font-family: $bambusa; color: $red; font-size: min(1.4rem, 9cqi); white-space: nowrap; line-height: 1.15; }
 ol a:hover strong, ol a:focus-visible strong { color: $red; }
 .route { display: inline-block; margin-top: 16px; color: $red; font-weight: 700; }

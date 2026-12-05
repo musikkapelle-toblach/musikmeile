@@ -2,7 +2,8 @@
 
 :host { display: block; margin: 1rem 0 2.5rem; }
 // :host prefix beats the page-wide heading and paragraph styles.
-:host h3 { margin: 0; font-size: 1.08rem; font-weight: 700; color: #222; line-height: 1.3; }
+// overflow-wrap: a long word breaks rather than push the page sideways on a phone.
+:host h3 { margin: 0; overflow-wrap: anywhere; font-size: 1.08rem; font-weight: 700; color: #222; line-height: 1.3; }
 :host p { margin: 4px 0 0; font-size: .92rem; line-height: 1.5; color: #666; text-align: left; }
 .icon { display: grid; place-items: center; flex: 0 0 auto; width: 40px; height: 40px; border-radius: 50%; background: #fdf1cc; color: $red; }
 .icon ::ng-deep svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }

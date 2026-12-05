@@ -26,6 +26,9 @@ h1 { margin: 0; padding: 0; color: #fff; font-family: inherit; text-align: left;
 .sections { margin-top: 20px; display: flex; flex-direction: column; gap: 2px; }
 .sections .mini { margin-bottom: 6px; }
 .sections button { all: unset; cursor: pointer; font-family: $bambusa; color: #555; font-size: 1.15rem; line-height: 1.35; }
+// The Station text is the container its Bambusa subheadings scale with.
+.full { container-type: inline-size; }
+
 .sections button:hover, .sections button:focus-visible { color: $red; }
 
 .article { max-width: 700px; min-width: 0; }

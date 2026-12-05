@@ -19,11 +19,14 @@ html, body {
 }
 
 // The original Station texts: Bambusa subheadings, calm left-aligned paragraphs.
+// The subheadings follow the width of the Station text; 7cqi lets the widest word
+// ("institutionalisiert", 13.8em) fit, so no subheading pushes the page sideways on a phone.
 h2 {
   color: $red;
   font-family: $bambusa;
-  font-size: clamp(2rem, 7vw, 2.6rem);
+  font-size: min(2.6rem, 7cqi);
   line-height: 1.2;
+  white-space: nowrap;
   padding-top: 20px;
   padding-bottom: 10px;
 }
