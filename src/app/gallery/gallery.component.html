@@ -10,9 +10,9 @@
       }
     </div>
     @if (total > 1) {
-      <button type="button" class="nav prev" [attr.aria-label]="'gallery.prev' | translate" [disabled]="index() === 0"
+      <button type="button" class="arrow prev" [attr.aria-label]="'gallery.prev' | translate" [disabled]="index() === 0"
               (click)="go(index() - 1)">‹</button>
-      <button type="button" class="nav next" [attr.aria-label]="'gallery.next' | translate" [disabled]="index() === total - 1"
+      <button type="button" class="arrow next" [attr.aria-label]="'gallery.next' | translate" [disabled]="index() === total - 1"
               (click)="go(index() + 1)">›</button>
     }
     <span class="count">{{ index() + 1 }} / {{ total }}</span>
@@ -35,9 +35,9 @@
   <img [src]="current().src" [alt]="current().caption | translate">
   <p class="lb-caption">{{ current().caption | translate }} <span>{{ index() + 1 }} / {{ total }}</span></p>
   @if (total > 1) {
-    <button type="button" class="nav prev" [attr.aria-label]="'gallery.prev' | translate" [disabled]="index() === 0"
+    <button type="button" class="arrow prev" [attr.aria-label]="'gallery.prev' | translate" [disabled]="index() === 0"
             (click)="go(index() - 1, false)">‹</button>
-    <button type="button" class="nav next" [attr.aria-label]="'gallery.next' | translate" [disabled]="index() === total - 1"
+    <button type="button" class="arrow next" [attr.aria-label]="'gallery.next' | translate" [disabled]="index() === total - 1"
             (click)="go(index() + 1, false)">›</button>
   }
   <button type="button" class="close" [attr.aria-label]="'gallery.close' | translate" (click)="close()">✕</button>

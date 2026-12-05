@@ -17,7 +17,7 @@
     <ol class="events">
       @for (e of era().entries; track e.title + e.text) {
         <li [class.open]="openIdx() === $index">
-          <button type="button" class="row" [attr.aria-expanded]="openIdx() === $index" (click)="toggle($index)">
+          <button type="button" class="entry" [attr.aria-expanded]="openIdx() === $index" (click)="toggle($index)">
             <span class="year">{{ e.title }}</span>
             <span class="text">{{ e.text! | translate }}</span>
             @if (e.image && openIdx() !== $index) {

@@ -16,5 +16,5 @@
       <button type="button" [attr.lang]="l" [attr.aria-pressed]="lang() === l" (click)="use(l)">{{ l.toUpperCase() }}</button>
     }
   </div>
-  <i class="progress" [style.transform]="'scaleX(' + progress() + ')'" aria-hidden="true"></i>
+  <i class="read-progress" [style.transform]="'scaleX(' + progress() + ')'" aria-hidden="true"></i>
 </header>

@@ -23,6 +23,8 @@ jobs:
       - run: npm run lint
       - run: npm test -- --watch=false
       - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run check:pages
       - name: Prepare Pages artifact
         if: github.ref == 'refs/heads/master'
         working-directory: dist/musikmeile/browser

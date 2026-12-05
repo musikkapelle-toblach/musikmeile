@@ -12,7 +12,7 @@
 .lang button { all: unset; cursor: pointer; padding: 4px 6px; color: #999; font-size: 13px; letter-spacing: .1em; }
 .lang button:focus-visible { outline: 2px solid $red; }
 .lang button[aria-pressed='true'] { color: $red; font-weight: 700; }
-.progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: $red; transform-origin: left; }
+.read-progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: $red; transform-origin: left; }
 @media (max-width: 600px) {
   .top { gap: 8px; padding: 8px 12px; }
   .stations { gap: 7px; }

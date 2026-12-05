@@ -20,10 +20,11 @@ button:focus-visible { outline: 2px solid $red; outline-offset: 2px; }
 // Events: one line each, tap to expand.
 .events { list-style: none; padding: 0; margin: 0; }
 .events li { border-bottom: 1px solid #ece6de; }
-.row { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr) auto auto; align-items: start; gap: 14px; width: 100%; padding: 12px 4px; }
+.entry { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr) auto auto; align-items: start; gap: 14px; width: 100%; padding: 12px 4px; }
+.entry > * { padding-inline: 12px; }
 .year { font-weight: 700; color: $red; font-variant-numeric: tabular-nums; font-size: 1.05rem; }
 .text { color: #444; font-size: 1rem; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 1; line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
-.row:hover .text { color: #000; }
+.entry:hover .text { color: #000; }
 .thumb { width: 44px; height: 44px; object-fit: cover; border-radius: 4px; }
 .chev { color: #aaa; font-size: 1.4rem; line-height: 1; transition: transform .2s; }
 li.open { background: #fff8e1; }
@@ -31,7 +32,7 @@ li.open .text { -webkit-line-clamp: unset; line-clamp: unset; color: #222; }
 li.open .chev { transform: rotate(90deg); color: $red; }
 .photo { display: block; max-width: min(100% - 8px, 480px); margin: 0 4px 16px calc(6.5rem + 18px); border-radius: 4px; }
 @media (max-width: 575px) {
-  .row { grid-template-columns: minmax(0, 1fr) auto auto; gap: 4px 10px; }
+  .entry { grid-template-columns: minmax(0, 1fr) auto auto; gap: 4px 10px; }
   .year { grid-column: 1 / -1; }
   .photo { margin-left: 4px; }
 }
